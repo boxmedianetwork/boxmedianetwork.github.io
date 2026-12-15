@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOX MEDIA NETWORK | AI Presenter Department</title>
+<style>
+:root{--gold:#d6ad55;--bg:#08090d;--panel:#12151d;--muted:#aab0bd;--line:#292e3a;--white:#f7f7f4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#252015 0,#08090d 38%);color:var(--white);font:16px/1.55 Arial,sans-serif}
+header{padding:26px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;letter-spacing:2px}
+main{max-width:1100px;margin:auto;padding:34px 5% 60px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:10px 0 14px}h2{font-size:22px;margin:0 0 14px}.intro{color:var(--muted);max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:28px 0}
+.card,.panel{background:linear-gradient(145deg,#171b25,#101219);border:1px solid var(--line);border-radius:18px;padding:22px}
+.person-top{display:flex;gap:15px;align-items:center}.avatar{width:76px;height:76px;border-radius:16px;background:linear-gradient(135deg,#4b3a1c,#171923);display:grid;place-items:center;color:var(--gold);font-size:27px;font-weight:900;border:1px solid #66512c}
+.role{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:1.5px}.person h2{margin:3px 0}.person p{color:var(--muted);margin:8px 0}
+ul{padding-left:19px;color:#d9dce3}li{margin:6px 0}.pill{display:inline-block;border:1px solid #66512c;color:#f0d18b;padding:5px 10px;border-radius:30px;font-size:11px;margin-top:8px}
+.panel{margin-top:22px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+label{display:block;font-size:13px;color:#d7d9df;margin:14px 0 6px}input,select,textarea{width:100%;background:#090c12;border:1px solid #343b49;color:white;padding:13px;border-radius:10px;font:inherit}textarea{min-height:100px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{background:var(--gold);color:#17130b;border:0;border-radius:10px;padding:12px 17px;font-weight:800;cursor:pointer;margin:12px 8px 0 0}button.secondary{background:#252b37;color:white;border:1px solid #3b4352}
+.output{white-space:pre-wrap;background:#090c12;border:1px solid #343b49;border-radius:12px;padding:16px;min-height:120px;color:#e8eaf0}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--gold);padding:10px 13px;background:#17150f;border-radius:0 8px 8px 0;margin-top:18px}
+footer{text-align:center;color:#858b98;border-top:1px solid var(--line);padding:24px;font-size:12px;letter-spacing:1px}
+@media(max-width:600px){.row{grid-template-columns:1fr}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="brand">BOX <span>MEDIA</span> NETWORK</div><div class="tag">AI PRESENTER DEPARTMENT</div></header>
+<main>
+<div class="eyebrow">THE FACES AND VOICES OF BOX MEDIA</div>
+<h1>Meet our permanent presenters.</h1>
+<p class="intro">Daniel Okoro and Amara Williams are the official AI presenter identities for BOX MEDIA NETWORK. They deliver our programmes in clear, natural Nigerian English with a professional, energetic broadcast style.</p>
+
+<section class="grid">
+ <article class="card person">
+  <div class="person-top"><div class="avatar">DO</div><div><div class="role">Permanent presenter · Football</div><h2>Daniel Okoro</h2><span class="pill">Lead football presenter</span></div></div>
+  <p>Confident, knowledgeable and lively. Daniel leads football coverage and brings clarity and excitement to every report.</p>
+  <ul><li>Football headlines and match previews</li><li>Club and international football reports</li><li>Football analysis and transitions</li></ul>
+  <p><b>Delivery:</b> Natural Nigerian English, clear pronunciation, measured pace and energetic emphasis.</p>
+ </article>
+ <article class="card person">
+  <div class="person-top"><div class="avatar">AW</div><div><div class="role">Permanent presenter · Basketball</div><h2>Amara Williams</h2><span class="pill">Lead basketball presenter</span></div></div>
+  <p>Warm, sharp and engaging. Amara leads basketball coverage and makes the action easy for viewers to follow.</p>
+  <ul><li>Basketball headlines and game previews</li><li>League, team and player reports</li><li>Basketball analysis and transitions</li></ul>
+  <p><b>Delivery:</b> Natural Nigerian English, confident tone, warm presence and lively emphasis.</p>
+ </article>
+</section>
+
+<section class="panel">
+ <div class="panel-head"><h2>Presenter script desk</h2><span class="pill">Script preparation tool</span></div>
+ <p class="intro">Prepare a short presenter introduction or report. This creates a script for your presenters; it does not yet generate spoken audio or an animated avatar.</p>
+ <div class="row">
+  <div><label for="presenter">Choose presenter</label><select id="presenter"><option>Daniel Okoro</option><option>Amara Williams</option><option>Daniel Okoro & Amara Williams</option></select></div>
+  <div><label for="programme">Programme</label><select id="programme"><option>BOX SCORE HIGHLIGHTS TV</option><option>BOX MEDIA NETWORK Special Report</option></select></div>
+ </div>
+ <div class="row">
+  <div><label for="sport">Coverage</label><select id="sport"><option>Football</option><option>Basketball</option><option>Football and basketball</option></select></div>
+  <div><label for="tone">Presentation style</label><select id="tone"><option>Professional and energetic</option><option>Calm and informative</option><option>Exciting match-day build-up</option></select></div>
+ </div>
+ <label for="topic">Report topic</label><input id="topic" placeholder="Example: Barcelona's season so far">
+ <label for="facts">Verified facts or notes (optional)</label><textarea id="facts" placeholder="Add confirmed details, names, dates or statistics. Leave blank if you only need an introduction."></textarea>
+ <button onclick="makeScript()">Create presenter script</button><button class="secondary" onclick="copyScript()">Copy script</button>
+ <div class="output" id="output" aria-live="polite">Your presenter script will appear here.</div>
+ <div class="note"><b>Editorial rule:</b> The presenters must not invent scores, results, injuries, transfers, statistics or breaking news. Only use verified information supplied to the production team.</div>
+</section>
+
+<section class="panel">
+ <h2>Permanent presenter standards</h2>
+ <ul>
+  <li>Keep Daniel Okoro and Amara Williams as the two permanent presenter identities.</li>
+  <li>Use Nigerian English naturally and respectfully in every programme.</li>
+  <li>Keep their names, roles, voices, appearance and delivery consistent across episodes.</li>
+  <li>Daniel leads football; Amara leads basketball; both present shared openings, analysis and closings.</li>
+  <li>Use the BOX MEDIA NETWORK black, gold and white visual identity.</li>
+ </ul>
+ <div class="note"><b>Production status:</b> This department provides presenter profiles and script preparation. To make Daniel and Amara speak on screen with consistent AI faces, voices and lip-sync, a compatible AI avatar/video service still needs to be connected. No video or voice is rendered by this page alone.</div>
+</section>
+</main>
+<footer>BOX MEDIA NETWORK · YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</footer>
+<script>
+function makeScript(){
+ const name=document.getElementById('presenter').value, programme=document.getElementById('programme').value;
+ const sport=document.getElementById('sport').value, tone=document.getElementById('tone').value;
+ const topic=document.getElementById('topic').value.trim(), facts=document.getElementById('facts').value.trim();
+ if(!topic){document.getElementById('output').textContent='Please enter a report topic first.';return;}
+ const intro=name==='Daniel Okoro'?'Good day, and welcome. I’m Daniel Okoro.':name==='Amara Williams'?'Hello and welcome. I’m Amara Williams.':'Good day, and welcome. I’m Daniel Okoro. And I’m Amara Williams.';
+ const style=tone==='Exciting match-day build-up'?'Let’s get straight into it.':tone==='Calm and informative'?'Here is what viewers need to know.':'Let’s take a closer look.';
+ let script=`${programme}\nPRESENTER: ${name}\nCOVERAGE: ${sport}\nSTYLE: ${tone}\n\n${intro}\nWelcome to ${programme}. ${style}\n\nTODAY’S TOPIC: ${topic}\n\n${facts?`VERIFIED PRODUCTION NOTES:\n${facts}\n\n`:''}PRESENTER COPY:\n${topic} is our focus in this report. ${facts?'The confirmed information for this report is listed above. Present it clearly and explain why it matters to viewers.':'Our production team will add verified details before broadcast. We will not speculate or present unconfirmed information as fact.'}\n\nThat’s the latest in this report. Stay with us for more on BOX MEDIA NETWORK.\n\nPRODUCTION NOTE: Read in natural Nigerian English. Keep the delivery ${tone.toLowerCase()}. Confirm all facts before recording.`;
+ document.getElementById('output').textContent=script;
+}
+function copyScript(){
+ const t=document.getElementById('output').textContent;
+ if(!t||t==='Your presenter script will appear here.'){alert('Create a script first.');return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('Script copied.')).catch(()=>fallbackCopy(t));}else fallbackCopy(t);
+}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Script copied.');}
+</script>
+</body>
+</html>
