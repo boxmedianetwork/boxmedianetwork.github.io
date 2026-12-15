@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><meta name="description" content="BOX MEDIA NETWORK — Your sports. Your screens. Your network.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>BOX MEDIA NETWORK</title>
+<style>
+:root{--bg:#080808;--panel:#141414;--panel2:#1d1b16;--gold:#d8ad55;--white:#f7f5ef;--muted:#aaa49a;--line:#302a1e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em}.mark{width:38px;height:38px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:1000;border-radius:9px}
+nav{display:flex;gap:20px;align-items:center;color:#d2cec5;font-size:13px}nav a:hover,.active{color:var(--gold)}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#100e09;padding:10px 15px;border-radius:7px;font-weight:800;cursor:pointer}.btn.secondary{background:transparent;color:var(--gold)}.wrap{max-width:1180px;margin:auto;padding:30px 22px}
+.hero{min-height:420px;border:1px solid #4a3b20;border-radius:18px;padding:clamp(25px,5vw,58px);display:flex;align-items:end;background:linear-gradient(90deg,#080808 0%,#080808e8 45%,#08080840 100%),radial-gradient(ellipse at 78% 35%,#74521e 0%,#241b0d 35%,#0b0b0b 72%);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;right:6%;top:10%;width:250px;height:250px;border:1px solid #d8ad554d;border-radius:50%;box-shadow:0 0 0 25px #d8ad5510,0 0 0 55px #d8ad5509}
+.hero-content{max-width:620px;position:relative;z-index:1}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,76px);line-height:.98;margin:14px 0 18px;letter-spacing:-.045em}h1 span{color:var(--gold)}h2{font-size:25px;margin:0 0 8px}h3{margin:0 0 7px}.lead{color:#c8c2b7;max-width:560px;font-size:17px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.section{margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}.tile{height:145px;border-radius:9px;margin-bottom:15px;display:flex;align-items:end;padding:15px;background:linear-gradient(135deg,#30220d,#111 70%);color:var(--gold);font-weight:900;font-size:19px}.tile.basket{background:linear-gradient(135deg,#39200e,#111 70%)}.tile.studio{background:linear-gradient(135deg,#332b18,#111 70%)}
+.tag{display:inline-block;border:1px solid #69552f;color:var(--gold);padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select{width:100%;background:#090909;border:1px solid #403722;color:var(--white);padding:12px;border-radius:7px}.field textarea{min-height:110px;resize:vertical}
+.output{white-space:pre-wrap;background:#090909;border:1px dashed #62502d;padding:15px;border-radius:9px;color:#e8dfcc;min-height:125px;font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:55px;padding:28px 22px;color:var(--muted);text-align:center;font-size:12px}
+.mobile-menu{display:none}
+@media(max-width:760px){nav{display:none}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{min-height:390px}.hero:after{right:-80px;top:20%}.wrap{padding:22px 16px}.nav{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="#home"><span class="mark">B</span><span>BOX <span style="color:var(--gold)">MEDIA</span> NETWORK</span></a>
+<nav><a href="#home">Home</a><a href="#highlights">Highlights TV</a><a href="#studio">AI Video Studio</a><a href="#watch">Watch</a><a href="#news">News</a></nav>
+<a class="btn secondary" href="#studio">Open Studio</a>
+</div></header>
+<main class="wrap" id="home">
+<section class="hero"><div class="hero-content">
+<div class="eyebrow">Your sports. Your screens. Your network.</div>
+<h1>SPORTS, <span>WITHOUT</span><br>LIMITS.</h1>
+<p class="lead">Football. Basketball. Big stories, sharp analysis and cinematic sports programming from BOX MEDIA NETWORK.</p>
+<div class="actions"><a class="btn" href="#highlights">Watch BOX SCORE HIGHLIGHTS TV</a><a class="btn secondary" href="#studio">Create a video</a></div>
+</div></section>
+<section class="section" id="highlights"><div class="section-head"><div><div class="eyebrow">Flagship programme</div><h2>BOX SCORE HIGHLIGHTS TV</h2><div class="muted">A 10-minute sports programme covering football and basketball.</div></div><span class="tag">10 MIN · 16:9</span></div>
+<div class="grid">
+<article class="card"><div class="tile">FOOTBALL</div><h3>Football desk</h3><p class="muted">Club football, international competitions and the Super Eagles.</p></article>
+<article class="card"><div class="tile basket">BASKETBALL</div><h3>Basketball desk</h3><p class="muted">NBA stories, game analysis and Nigeria's D'Tigress.</p></article>
+<article class="card"><div class="tile studio">THE ANALYSIS</div><h3>Big-match discussion</h3><p class="muted">Context, statistics, talking points and informed predictions.</p></article>
+</div></section>
+<section class="section" id="studio"><div class="section-head"><div><div class="eyebrow">Production department</div><h2>BOX AI CINEMATIC VIDEO STUDIO</h2><div class="muted">Prepare a scene brief and production prompt for your next sports video.</div></div><span class="tag">STUDIO PREVIEW</span></div>
+<div class="two">
+<div class="card">
+<div class="field"><label for="sport">SPORT</label><select id="sport"><option>Football and basketball</option><option>Football</option><option>Basketball</option></select></div>
+<div class="field"><label for="style">VISUAL STYLE</label><select id="style"><option>Cinematic sports broadcast</option><option>Realistic live-action sports</option><option>Dramatic 3D animation</option><option>Premium television news graphics</option></select></div>
+<div class="field"><label for="duration">CLIP LENGTH</label><select id="duration"><option>15 seconds</option><option>5 seconds</option><option>10 seconds</option></select></div>
+<div class="field"><label for="brief">VIDEO DESCRIPTION</label><textarea id="brief">A dramatic opening for BOX SCORE HIGHLIGHTS TV with a football stadium, basketball arena, black and gold graphics and the BOX MEDIA NETWORK identity.</textarea></div>
+<button class="btn" id="generate">Build production prompt</button>
+</div>
+<div class="card"><h3>Production prompt</h3><p class="muted">Copy this brief into a connected video-generation service.</p><div class="output" id="output">Your generated production prompt will appear here.</div><div class="actions"><button class="btn secondary" id="copy">Copy prompt</button></div></div>
+</div>
+<p class="muted" style="font-size:12px;margin-top:12px">This starter studio prepares prompts; real video rendering, AI presenter generation, publishing and user accounts require backend services and connected providers.</p>
+</section>
+<section class="section" id="watch"><div class="section-head"><div><div class="eyebrow">Video library</div><h2>Watch</h2></div></div><div class="card"><h3>Featured episodes coming soon</h3><p class="muted">Published episodes and short-form highlights will appear here when the video library and publishing system are connected.</p></div></section>
+<section class="section" id="news"><div class="section-head"><div><div class="eyebrow">Latest coverage</div><h2>Sports news</h2></div></div><div class="card"><p class="muted">The news desk is ready for verified football and basketball stories. Live feeds and editorial publishing are future integrations.</p></div></section>
+</main>
+<footer>© <span id="year"></span> BOX MEDIA NETWORK · YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</footer>
+<script>
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+$('generate').addEventListener('click',()=>{
+ const prompt=`BOX MEDIA NETWORK — BOX SCORE HIGHLIGHTS TV
+Sport: ${$('sport').value}
+Visual style: ${$('style').value}
+Clip duration: ${$('duration').value}
+Format: 16:9 widescreen
+Brand palette: black, gold and white
+Audio: professional Nigerian English narration and energetic sports broadcast music
+Brief: ${$('brief').value}
+Direction: cinematic lighting, polished broadcast graphics, dynamic but controlled camera movement, clean transitions, legible titles and consistent brand identity. Do not invent real match footage, scores, statistics or team/player likenesses.`;
+ $('output').textContent=prompt;
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('output').textContent);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy prompt',1600)}catch(e){$('copy').textContent='Select and copy text'}});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
