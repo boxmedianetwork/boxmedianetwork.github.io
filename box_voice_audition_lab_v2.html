@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOX MEDIA NETWORK | Voice Audition Lab</title>
+<style>
+:root{--gold:#d6ad55;--bg:#08090c;--panel:#141820;--line:#303743;--white:#f6f4ef;--muted:#aeb5c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#292116,#08090c 42%);color:var(--white);font:16px/1.55 Arial,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:22px 18px}header{border-bottom:1px solid var(--line);padding:18px}.brand{color:#f0d38b;letter-spacing:.16em;font-weight:bold;font-size:.8rem}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:15px 0 8px}.gold{color:#f0d38b}.muted{color:var(--muted)}.card{background:linear-gradient(145deg,#191e27,#101319);border:1px solid var(--line);border-radius:15px;padding:19px;margin:16px 0}
+label{display:block;margin:13px 0 6px;font-size:.9rem}select,textarea,input{width:100%;padding:12px;border-radius:9px;border:1px solid #3a424e;background:#090c11;color:var(--white);font:inherit}textarea{min-height:160px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+button{padding:12px 16px;border:0;border-radius:9px;background:linear-gradient(100deg,#b88a35,#f0d38b);font-weight:bold;cursor:pointer;margin:10px 8px 0 0;color:#17130b}button.alt{background:#272e38;color:white;border:1px solid #424b59}
+.note{padding:12px;border-left:3px solid var(--gold);background:#1b1913;border-radius:7px;margin-top:14px}.status{color:#f0d38b;min-height:24px;margin-top:12px}.tiny{font-size:.82rem;color:var(--muted)}
+.presenter{border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0;background:#10141b}.presenter h2{margin:0;color:#f0d38b;font-size:1.15rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">BOX MEDIA NETWORK</div><div class="tiny">YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</div></div></header>
+<main class="wrap">
+<div class="tiny">STUDIO DEPARTMENT · UPDATED VOICE AUDITION LAB</div>
+<h1>Choose voices for <span class="gold">Daniel &amp; Amara.</span></h1>
+<p class="muted">Each presenter now has a separate voice menu. Choose a different device voice for each one, then audition them independently.</p>
+
+<section class="card">
+<div class="row">
+  <div class="presenter">
+    <h2>Daniel Okoro · Football</h2>
+    <p class="tiny">Male presenter direction · mature, warm, confident Nigerian English delivery.</p>
+    <label for="danielVoice">Daniel's voice</label>
+    <select id="danielVoice"><option value="">Loading device voices…</option></select>
+    <button id="playDaniel">▶ Audition Daniel</button>
+  </div>
+  <div class="presenter">
+    <h2>Amara Williams · Basketball</h2>
+    <p class="tiny">Female presenter direction · clear, warm, confident Nigerian English delivery.</p>
+    <label for="amaraVoice">Amara's voice</label>
+    <select id="amaraVoice"><option value="">Loading device voices…</option></select>
+    <button id="playAmara">▶ Audition Amara</button>
+  </div>
+</div>
+<button class="alt" id="refresh">Refresh voice list</button>
+<button class="alt" id="stop">Stop playback</button>
+<div class="status" id="status" role="status">Waiting for the voices available on this device…</div>
+<div class="note"><b>How to choose:</b> Open each menu and select a different voice. The names and accents come from your phone/browser; some may not be Nigerian English. If both menus show only one option, your device currently exposes only one voice to this page.</div>
+</section>
+
+<section class="card">
+<h2>Audition scripts</h2>
+<label for="danielScript">Daniel's script</label>
+<textarea id="danielScript">Good evening, everyone, and welcome to BOX SCORE HIGHLIGHTS TV! I'm Daniel Okoro. We've got the latest football stories, match updates, analysis and talking points coming your way. From the biggest clubs to the beautiful game across the world, we've got you covered. Stay with us. Let's get started!</textarea>
+<label for="amaraScript">Amara's script</label>
+<textarea id="amaraScript">Hello, everyone, and welcome back to BOX SCORE HIGHLIGHTS TV! I'm Amara Williams. It's time to bring you the latest basketball stories, exciting matchups, team updates and expert analysis. From the NBA to women's basketball, we'll keep you connected to the action. Stay with us. Let's get into it!</textarea>
+<div class="row">
+<div><label for="rate">Speaking pace</label><input id="rate" type="range" min=".75" max="1.15" step=".05" value=".95"></div>
+<div><label for="pitch">Voice pitch</label><input id="pitch" type="range" min=".8" max="1.2" step=".05" value="1"></div>
+</div>
+<div class="tiny">The voice menus are independent. Pace and pitch settings apply to whichever presenter you audition.</div>
+</section>
+<section class="card">
+<h2>Important production note</h2>
+<p class="tiny">This is a device speech preview, not a permanent AI voice clone. It does not create downloadable audio. For consistent broadcast voices across episodes, BOX MEDIA NETWORK will eventually need a dedicated AI voice service.</p>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const voicesReady = () => ('speechSynthesis' in window) ? speechSynthesis.getVoices() : [];
+function fillVoiceMenus(){
+  if (!('speechSynthesis' in window)) {
+    $('danielVoice').innerHTML = '<option value="">Speech preview unavailable</option>';
+    $('amaraVoice').innerHTML = '<option value="">Speech preview unavailable</option>';
+    $('status').textContent = 'This browser does not support device speech preview. Try Chrome.';
+    return;
+  }
+  const voices = voicesReady();
+  if (!voices.length) {
+    $('danielVoice').innerHTML = '<option value="">No voices loaded yet — tap Refresh voice list</option>';
+    $('amaraVoice').innerHTML = '<option value="">No voices loaded yet — tap Refresh voice list</option>';
+    $('status').textContent = 'No device voices are available yet. Tap Refresh voice list or check your phone text-to-speech settings.';
+    return;
+  }
+  for (const id of ['danielVoice','amaraVoice']) {
+    const old = $(id).value;
+    $(id).innerHTML = '';
+    voices.forEach((v,i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = `${v.name} — ${v.lang}${v.default ? ' (device default)' : ''}`;
+      $(id).appendChild(opt);
+    });
+    if (old && Number(old) < voices.length) $(id).value = old;
+  }
+  const english = voices.findIndex(v => /^en(-|$)/i.test(v.lang));
+  if (!$('danielVoice').value && english >= 0) $('danielVoice').value = String(english);
+  if (!$('amaraVoice').value) {
+    const alternative = voices.findIndex((v,i) => i !== Number($('danielVoice').value) && /^en(-|$)/i.test(v.lang));
+    $('amaraVoice').value = String(alternative >= 0 ? alternative : Math.min(1, voices.length-1));
+  }
+  $('status').textContent = `${voices.length} device voice option(s) loaded. Choose separately for Daniel and Amara.`;
+}
+function speak(which){
+  const voices = voicesReady();
+  if (!voices.length) { fillVoiceMenus(); return; }
+  const id = which === 'daniel' ? 'danielVoice' : 'amaraVoice';
+  const textId = which === 'daniel' ? 'danielScript' : 'amaraScript';
+  const selected = Number($(id).value);
+  const voice = voices[selected];
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance($(textId).value);
+  if (voice) utterance.voice = voice;
+  utterance.rate = Number($('rate').value);
+  utterance.pitch = Number($('pitch').value);
+  utterance.onstart = () => $('status').textContent = `Playing ${which === 'daniel' ? 'Daniel' : 'Amara'} with ${voice ? voice.name : 'the device default voice'}…`;
+  utterance.onend = () => $('status').textContent = 'Preview finished. You can choose another voice and audition again.';
+  utterance.onerror = () => $('status').textContent = 'Playback failed. Check phone volume and try again.';
+  speechSynthesis.speak(utterance);
+}
+$('playDaniel').addEventListener('click',()=>speak('daniel'));
+$('playAmara').addEventListener('click',()=>speak('amara'));
+$('stop').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('status').textContent='Playback stopped.';});
+$('refresh').addEventListener('click',()=>{if('speechSynthesis'in window){speechSynthesis.getVoices();setTimeout(fillVoiceMenus,250);setTimeout(fillVoiceMenus,1000);}});
+if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=fillVoiceMenus;}
+fillVoiceMenus();
+setTimeout(fillVoiceMenus,500);
+setTimeout(fillVoiceMenus,1500);
+</script>
+</body>
+</html>
