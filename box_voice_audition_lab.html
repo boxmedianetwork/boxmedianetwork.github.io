@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOX MEDIA NETWORK | Voice Audition Lab</title>
+<style>
+:root{--gold:#d6ad55;--bg:#08090c;--panel:#141820;--line:#303743;--white:#f6f4ef;--muted:#aeb5c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#292116,#08090c 42%);color:var(--white);font:16px/1.55 Arial,sans-serif}
+.wrap{max-width:850px;margin:auto;padding:22px 18px}header{border-bottom:1px solid var(--line);padding:18px}.brand{color:#f0d38b;letter-spacing:.16em;font-weight:bold;font-size:.8rem}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:15px 0 8px}.gold{color:#f0d38b}.muted{color:var(--muted)}.card{background:linear-gradient(145deg,#191e27,#101319);border:1px solid var(--line);border-radius:15px;padding:19px;margin:16px 0}
+label{display:block;margin:13px 0 6px;font-size:.9rem}select,textarea,input{width:100%;padding:12px;border-radius:9px;border:1px solid #3a424e;background:#090c11;color:var(--white);font:inherit}textarea{min-height:180px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{padding:12px 16px;border:0;border-radius:9px;background:linear-gradient(100deg,#b88a35,#f0d38b);font-weight:bold;cursor:pointer;margin:10px 8px 0 0;color:#17130b}button.alt{background:#272e38;color:white;border:1px solid #424b59}
+.note{padding:12px;border-left:3px solid var(--gold);background:#1b1913;border-radius:7px;margin-top:14px}.status{color:#f0d38b;min-height:24px;margin-top:12px}.tiny{font-size:.82rem;color:var(--muted)}
+</style></head><body>
+<header><div class="wrap"><div class="brand">BOX MEDIA NETWORK</div><div class="tiny">YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</div></div></header>
+<main class="wrap">
+<div class="tiny">STUDIO DEPARTMENT · VOICE AUDITION LAB</div><h1>Hear the <span class="gold">presenter scripts.</span></h1>
+<p class="muted">Use your device's built-in speech voices to preview the words and pacing for Daniel and Amara.</p>
+<section class="card">
+<label for="presenter">Choose presenter</label><select id="presenter"><option value="daniel">Daniel Okoro — Football</option><option value="amara">Amara Williams — Basketball</option></select>
+<label for="voice">Available device voice</label><select id="voice"><option>Loading available voices…</option></select>
+<div class="row"><div><label for="rate">Speaking pace</label><input id="rate" type="range" min=".75" max="1.15" step=".05" value=".95"></div><div><label for="pitch">Voice pitch</label><input id="pitch" type="range" min=".8" max="1.2" step=".05" value="1"></div></div>
+<label for="script">Audition script</label><textarea id="script"></textarea>
+<button id="play">▶ Play preview</button><button class="alt" id="stop">Stop</button><button class="alt" id="reset">Reload script</button>
+<div class="status" id="status" role="status">Choose a voice and tap Play preview.</div>
+<div class="note"><b>Important:</b> This uses speech voices supplied by the browser or device. Voice availability and Nigerian English support vary. It does not create a downloadable recording or lock a permanent presenter voice.</div>
+</section>
+<section class="card"><h2>Our permanent voice direction</h2><div class="row"><div><b class="gold">Daniel Okoro</b><p class="tiny">Male Nigerian English · mature · warm · confident · energetic football delivery.</p></div><div><b class="gold">Amara Williams</b><p class="tiny">Female Nigerian English · clear · warm · confident · energetic basketball delivery.</p></div></div></section>
+</main>
+<script>
+const scripts={
+daniel:"Good evening, everyone, and welcome to BOX SCORE HIGHLIGHTS TV! I'm Daniel Okoro. We've got the latest football stories, match updates, analysis and talking points coming your way. From the biggest clubs to the beautiful game across the world, we've got you covered. Stay with us. Let's get started!",
+amara:"Hello, everyone, and welcome back to BOX SCORE HIGHLIGHTS TV! I'm Amara Williams. It's time to bring you the latest basketball stories, exciting matchups, team updates and expert analysis. From the NBA to women's basketball, we'll keep you connected to the action. Stay with us. Let's get into it!"
+};
+const presenter=document.getElementById('presenter'),voiceSelect=document.getElementById('voice'),script=document.getElementById('script'),status=document.getElementById('status');
+function loadScript(){script.value=scripts[presenter.value];}
+function loadVoices(){const voices=speechSynthesis.getVoices();voiceSelect.innerHTML='';if(!voices.length){voiceSelect.add(new Option('No device voices available',''));return;}
+voices.forEach((v,i)=>voiceSelect.add(new Option(v.name+' ('+v.lang+')',String(i))));
+const preferred=voices.findIndex(v=>/en-NG/i.test(v.lang));voiceSelect.value=String(preferred>=0?preferred:Math.max(0,voices.findIndex(v=>/^en/i.test(v.lang))));}
+presenter.addEventListener('change',()=>{speechSynthesis.cancel();loadScript();});
+document.getElementById('play').addEventListener('click',()=>{if(!('speechSynthesis'in window)){status.textContent='Speech preview is not supported by this browser. Try a recent Chrome version.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(script.value);const voices=speechSynthesis.getVoices();const v=voices[Number(voiceSelect.value)];if(v)u.voice=v;u.rate=Number(document.getElementById('rate').value);u.pitch=Number(document.getElementById('pitch').value);u.onstart=()=>status.textContent='Playing device voice preview…';u.onend=()=>status.textContent='Preview finished. Try another available voice if needed.';u.onerror=()=>status.textContent='Preview could not play. Check your device volume and try again.';speechSynthesis.speak(u);});
+document.getElementById('stop').addEventListener('click',()=>{speechSynthesis.cancel();status.textContent='Preview stopped.';});
+document.getElementById('reset').addEventListener('click',()=>{loadScript();status.textContent='Approved audition script restored.';});
+loadScript();loadVoices();if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=loadVoices;
+</script></body></html>
