@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOX MEDIA NETWORK | Video Library</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px;border-bottom:1px solid #b99445;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:bold;letter-spacing:2px}
+.gold{color:#d8ad54}
+a{color:#d8ad54;text-decoration:none}
+main{max-width:900px;margin:auto;padding:25px 18px}
+h1{font-size:30px;line-height:1.15}
+p{color:#bbb;line-height:1.6}
+.panel{background:#151515;border:1px solid #393020;border-radius:14px;padding:20px;margin:22px 0}
+button,.upload{background:#d8ad54;color:#111;border:0;padding:13px 18px;border-radius:8px;font-weight:bold;cursor:pointer;display:inline-block}
+input{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:#181818;border:1px solid #393020;border-radius:12px;padding:12px;overflow:hidden}
+video{width:100%;border-radius:8px;background:#000}
+.name{font-weight:bold;overflow-wrap:anywhere;margin:10px 0}
+.small{font-size:12px;color:#aaa}
+.empty{text-align:center;padding:25px;color:#aaa}
+footer{text-align:center;color:#888;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">BOX <span class="gold">MEDIA</span> NETWORK</div>
+<a href="index.html">Back to homepage</a>
+</header>
+<main>
+<div class="gold">PRODUCTION DEPARTMENT</div>
+<h1>VIDEO <span class="gold">ASSET LIBRARY</span></h1>
+<p>Organise and preview the video clips created for BOX SCORE HIGHLIGHTS TV and BOX MEDIA NETWORK.</p>
+
+<section class="panel">
+<h2>Import your video clips</h2>
+<p>Select videos saved on your phone to preview them in this library.</p>
+<label class="upload" for="videoFiles">＋ Select videos</label>
+<input id="videoFiles" type="file" accept="video/*" multiple>
+<p class="small">Supported formats depend on your phone browser.</p>
+</section>
+
+<h2>Your video collection</h2>
+<div id="library" class="grid">
+<div class="empty">No videos selected yet.</div>
+</div>
+</main>
+<footer>BOX MEDIA NETWORK · YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</footer>
+
+<script>
+const picker=document.getElementById('videoFiles');
+const library=document.getElementById('library');
+let urls=[];
+
+picker.addEventListener('change',()=>{
+  if(!picker.files.length)return;
+  if(library.querySelector('.empty'))library.innerHTML='';
+  [...picker.files].forEach(file=>{
+    if(!file.type.startsWith('video/'))return;
+    const url=URL.createObjectURL(file);
+    urls.push(url);
+    const card=document.createElement('div');
+    card.className='card';
+    const player=document.createElement('video');
+    player.src=url;
+    player.controls=true;
+    player.preload='metadata';
+    const name=document.createElement('div');
+    name.className='name';
+    name.textContent=file.name;
+    const size=document.createElement('div');
+    size.className='small';
+    size.textContent=(file.size/1048576).toFixed(1)+' MB';
+    card.append(player,name,size);
+    library.append(card);
+  });
+  picker.value='';
+});
+window.addEventListener('beforeunload',()=>urls.forEach(URL.revokeObjectURL));
+</script>
+</body>
+</html>
