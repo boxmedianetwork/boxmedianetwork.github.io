@@ -4,34 +4,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOX MEDIA NETWORK | Video Library</title>
+<title>BOX MEDIA NETWORK | Video Asset Library</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:22px;border-bottom:1px solid #b99445;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:22px;border-bottom:1px solid #b99445;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-weight:bold;letter-spacing:2px}
 .gold{color:#d8ad54}
 a{color:#d8ad54;text-decoration:none}
-main{max-width:900px;margin:auto;padding:25px 18px}
+main{max-width:1000px;margin:auto;padding:25px 18px}
 h1{font-size:30px;line-height:1.15}
 p{color:#bbb;line-height:1.6}
 .panel{background:#151515;border:1px solid #393020;border-radius:14px;padding:20px;margin:22px 0}
-button,.upload{background:#d8ad54;color:#111;border:0;padding:13px 18px;border-radius:8px;font-weight:bold;cursor:pointer;display:inline-block}
+button,.upload,select{background:#d8ad54;color:#111;border:0;padding:12px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
 input{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
 .card{background:#181818;border:1px solid #393020;border-radius:12px;padding:12px;overflow:hidden}
 video{width:100%;border-radius:8px;background:#000}
 .name{font-weight:bold;overflow-wrap:anywhere;margin:10px 0}
 .small{font-size:12px;color:#aaa}
+.category{width:100%;margin-top:10px;background:#222;color:#d8ad54;border:1px solid #80652f}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.filters button{font-size:12px;padding:10px}
+.filters button.active{background:#fff}
 .empty{text-align:center;padding:25px;color:#aaa}
 footer{text-align:center;color:#888;padding:30px;font-size:12px}
+.count{color:#d8ad54;font-size:13px;margin:12px 0}
 </style>
 </head>
 <body>
+
 <header>
 <div class="brand">BOX <span class="gold">MEDIA</span> NETWORK</div>
 <a href="index.html">Back to homepage</a>
 </header>
+
 <main>
 <div class="gold">PRODUCTION DEPARTMENT</div>
 <h1>VIDEO <span class="gold">ASSET LIBRARY</span></h1>
@@ -39,49 +46,131 @@ footer{text-align:center;color:#888;padding:30px;font-size:12px}
 
 <section class="panel">
 <h2>Import your video clips</h2>
-<p>Select videos saved on your phone to preview them in this library.</p>
+<p>Select videos saved on your phone to add them to your working library.</p>
 <label class="upload" for="videoFiles">＋ Select videos</label>
 <input id="videoFiles" type="file" accept="video/*" multiple>
 <p class="small">Supported formats depend on your phone browser.</p>
 </section>
+
+<h2>Our production departments</h2>
+<div class="filters" id="filters"></div>
+
+<div class="count" id="count">0 videos in this collection</div>
 
 <h2>Your video collection</h2>
 <div id="library" class="grid">
 <div class="empty">No videos selected yet.</div>
 </div>
 </main>
+
 <footer>BOX MEDIA NETWORK · YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</footer>
 
 <script>
+const categories=[
+"Football Videos",
+"Basketball Videos",
+"Studio Backgrounds",
+"Daniel Okoro Presenter Videos",
+"Amara Williams Presenter Videos",
+"Intros, Transitions & Sound Effects"
+];
+
 const picker=document.getElementById('videoFiles');
 const library=document.getElementById('library');
-let urls=[];
+const filters=document.getElementById('filters');
+const count=document.getElementById('count');
+
+let assets=[];
+let activeCategory='All';
+
+function renderFilters(){
+filters.innerHTML='';
+['All',...categories].forEach(category=>{
+const button=document.createElement('button');
+button.textContent=category;
+button.className=activeCategory===category?'active':'';
+button.addEventListener('click',()=>{
+activeCategory=category;
+renderFilters();
+renderLibrary();
+});
+filters.append(button);
+});
+}
+
+function renderLibrary(){
+library.innerHTML='';
+const visible=assets.filter(asset=>
+activeCategory==='All'||asset.category===activeCategory
+);
+
+count.textContent=visible.length+' videos shown · '+assets.length+' total videos';
+
+if(!visible.length){
+library.innerHTML='<div class="empty">No videos in this category yet. Import a video and assign it here.</div>';
+return;
+}
+
+visible.forEach(asset=>{
+const card=document.createElement('div');
+card.className='card';
+
+const player=document.createElement('video');
+player.src=asset.url;
+player.controls=true;
+player.preload='metadata';
+
+const name=document.createElement('div');
+name.className='name';
+name.textContent=asset.file.name;
+
+const size=document.createElement('div');
+size.className='small';
+size.textContent=(asset.file.size/1048576).toFixed(1)+' MB';
+
+const selector=document.createElement('select');
+selector.className='category';
+
+categories.forEach(category=>{
+const option=document.createElement('option');
+option.value=category;
+option.textContent=category;
+selector.append(option);
+});
+
+selector.value=asset.category;
+
+selector.addEventListener('change',()=>{
+asset.category=selector.value;
+renderLibrary();
+});
+
+card.append(player,name,size,selector);
+library.append(card);
+});
+}
 
 picker.addEventListener('change',()=>{
-  if(!picker.files.length)return;
-  if(library.querySelector('.empty'))library.innerHTML='';
-  [...picker.files].forEach(file=>{
-    if(!file.type.startsWith('video/'))return;
-    const url=URL.createObjectURL(file);
-    urls.push(url);
-    const card=document.createElement('div');
-    card.className='card';
-    const player=document.createElement('video');
-    player.src=url;
-    player.controls=true;
-    player.preload='metadata';
-    const name=document.createElement('div');
-    name.className='name';
-    name.textContent=file.name;
-    const size=document.createElement('div');
-    size.className='small';
-    size.textContent=(file.size/1048576).toFixed(1)+' MB';
-    card.append(player,name,size);
-    library.append(card);
-  });
-  picker.value='';
+[...picker.files].forEach(file=>{
+if(!file.type.startsWith('video/'))return;
+
+assets.push({
+file:file,
+url:URL.createObjectURL(file),
+category:categories[0]
 });
-window.addEventListener('beforeunload',()=>urls.forEach(URL.revokeObjectURL));
+});
+
+picker.value='';
+renderLibrary();
+});
+
+window.addEventListener('beforeunload',()=>{
+assets.forEach(asset=>URL.revokeObjectURL(asset.url));
+});
+
+renderFilters();
+renderLibrary();
 </script>
 </body>
 </html>
