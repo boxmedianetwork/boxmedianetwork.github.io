@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOX MEDIA NETWORK | Video Editing Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #d8ad54;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.gold{color:#d8ad54}
+a{color:#d8ad54;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:20px}
+h1{font-size:29px}
+.panel{background:#151515;border:1px solid #493b22;border-radius:12px;padding:17px;margin:18px 0}
+button,select,input{padding:11px;border-radius:7px;border:1px solid #80652f}
+button{background:#d8ad54;color:#111;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+input,select{background:#222;color:white;max-width:100%}
+input[type=text],input[type=number]{width:100%}
+input[type=file]{display:block;width:100%;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:#202020;padding:12px;border-radius:9px;border:1px solid #493b22;overflow-wrap:anywhere}
+video{width:100%;background:black;border-radius:8px;max-height:360px}
+.preview{width:100%;aspect-ratio:16/9;background:#111;border:1px solid #d8ad54;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;overflow:hidden}
+.preview img{max-width:100%;max-height:100%;object-fit:contain}
+.scene{border:1px solid #594625;padding:12px;border-radius:9px;margin:10px 0;background:#202020}
+.small{font-size:12px;color:#aaa;line-height:1.6}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row button{flex:1}
+label{display:block;margin:10px 0 5px;color:#d8ad54}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div><b>BOX <span class="gold">MEDIA</span> NETWORK</b><div class="small">VIDEO PRODUCTION DEPARTMENT</div></div>
+<a href="index.html">Back to homepage</a>
+</header>
+
+<main>
+<div class="gold">PREMIUM PRODUCTION WORKSPACE</div>
+<h1>VIDEO <span class="gold">EDITING STUDIO</span></h1>
+<p class="small">Arrange your sports clips, presenters and graphics into a production sequence.</p>
+
+<section class="panel">
+<h2>01. Project settings</h2>
+<label>Programme title</label>
+<input id="projectTitle" type="text" value="BOX SCORE HIGHLIGHTS TV">
+<label>Sport</label>
+<select id="sport">
+<option>Football</option>
+<option>Basketball</option>
+<option>Football & Basketball</option>
+</select>
+<label>Video format</label>
+<select id="format">
+<option value="16/9">16:9 Landscape</option>
+<option value="9/16">9:16 Portrait</option>
+</select>
+<label>Presenter</label>
+<select id="presenter">
+<option>Daniel Okoro</option>
+<option>Amara Williams</option>
+<option>Both Presenters</option>
+<option>No Presenter</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>02. Import media</h2>
+<p class="small">Select videos and images saved on your phone, or add Cloudinary media URLs.</p>
+<input id="mediaFiles" type="file" accept="video/*,image/*" multiple>
+<label>Or paste a Cloudinary video/image URL</label>
+<input id="mediaUrl" type="text" placeholder="https://res.cloudinary.com/...">
+<button onclick="addUrl()">Add URL</button>
+<div id="media" class="grid"></div>
+</section>
+
+<section class="panel">
+<h2>03. Production preview</h2>
+<div class="preview" id="preview">BOX MEDIA NETWORK<br><span class="gold">YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</span></div>
+<p class="small" id="previewInfo">Select a scene to preview.</p>
+<video id="player" controls playsinline style="display:none"></video>
+</section>
+
+<section class="panel">
+<h2>04. Scene timeline</h2>
+<p class="small">Add media to your production, arrange scenes and set their intended duration.</p>
+<div class="row">
+<button onclick="addScene()">＋ Add selected media to timeline</button>
+<button onclick="addTitle()">＋ Add title scene</button>
+</div>
+<div id="timeline"></div>
+<p class="gold" id="duration">0 seconds · 0 scenes</p>
+</section>
+
+<section class="panel">
+<h2>05. Production tools</h2>
+<label>Scene transition</label>
+<select id="transition">
+<option>Cut</option>
+<option>Fade</option>
+<option>Dissolve</option>
+<option>Slide</option>
+</select>
+<label>Scene title</label>
+<input id="sceneTitle" type="text" placeholder="Enter title or caption">
+<label>Background colour</label>
+<select id="bg">
+<option value="#080808">Black</option>
+<option value="#171717">Dark grey</option>
+<option value="#382a13">Gold brown</option>
+</select>
+<button onclick="updateTitle()">Apply title to selected scene</button>
+</section>
+
+<section class="panel">
+<h2>06. Production document</h2>
+<p class="small">Save your editing plan as a project file. This does not render a finished video.</p>
+<button onclick="downloadProject()">Download editing project</button>
+<button onclick="downloadList()">Download scene list</button>
+</section>
+
+</main>
+<footer>BOX MEDIA NETWORK · YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</footer>
+
+<script>
+let media=[];
+let scenes=[];
+let selectedMedia=-1;
+let selectedScene=-1;
+
+const $=id=>document.getElementById(id);
+
+function addMedia(file,url){
+const item={
+name:file?.name||'Cloudinary media',
+url:url||URL.createObjectURL(file),
+type:file?.type||'video',
+local:!!file
+};
+media.push(item);
+renderMedia();
+}
+
+$('mediaFiles').addEventListener('change',e=>{
+[...e.target.files].forEach(file=>{
+if(file.type.startsWith('video/')||file.type.startsWith('image/')){
+addMedia(file);
+}
+});
+e.target.value='';
+});
+
+function addUrl(){
+const url=$('mediaUrl').value.trim();
+if(!/^https:\/\//i.test(url)){
+alert('Enter a valid HTTPS media URL.');
+return;
+}
+const type=/\.(jpg|jpeg|png|webp)(\?|$)/i.test(url)?'image':'video';
+addMedia(null,url);
+media[media.length-1].type=type;
+$('mediaUrl').value='';
+renderMedia();
+}
+
+function renderMedia(){
+$('media').innerHTML='';
+media.forEach((item,i)=>{
+const card=document.createElement('div');
+card.className='card';
+const title=document.createElement('p');
+title.textContent=item.name;
+const button=document.createElement('button');
+button.textContent=selectedMedia===i?'Selected':'Select media';
+button.onclick=()=>{selectedMedia=i;renderMedia()};
+card.append(title,document.createElement('div'));
+if(item.type==='image'){
+const img=document.createElement('img');
+img.src=item.url;
+img.style.width='100%';
+card.append(img);
+}else{
+const video=document.createElement('video');
+video.src=item.url;
+video.controls=true;
+card.append(video);
+}
+card.append(button);
+$('media').append(card);
+});
+}
+
+function addScene(){
+if(selectedMedia<0){
+alert('Select a media file first.');
+return;
+}
+scenes.push({
+mediaIndex:selectedMedia,
+title:'',
+duration:10,
+transition:'Cut',
+background:'#080808'
+});
+selectedScene=scenes.length-1;
+renderTimeline();
+}
+
+function addTitle(){
+scenes.push({
+mediaIndex:-1,
+title:'BOX SCORE HIGHLIGHTS TV',
+duration:5,
+transition:'Fade',
+background:'#080808'
+});
+selectedScene=scenes.length-1;
+renderTimeline();
+}
+
+function renderTimeline(){
+$('timeline').innerHTML='';
+scenes.forEach((scene,i)=>{
+const box=document.createElement('div');
+box.className='scene';
+const heading=document.createElement('b');
+heading.textContent='Scene '+(i+1)+(scene.mediaIndex>=0?' — '+media[scene.mediaIndex].name:' — Title scene');
+box.append(heading);
+
+const time=document.createElement('input');
+time.type='number';
+time.min=1;
+time.max=600;
+time.value=scene.duration;
+time.style.width='100%';
+time.addEventListener('change',()=>{
+scene.duration=Math.max(1,Math.min(600,Number(time.value)||10));
+updateDuration();
+});
+
+const caption=document.createElement('input');
+caption.type='text';
+caption.placeholder='Scene title';
+caption.value=scene.title;
+caption.style.marginTop='8px';
+caption.addEventListener('input',()=>scene.title=caption.value);
+
+const transition=document.createElement('select');
+['Cut','Fade','Dissolve','Slide'].forEach(t=>{
+const option=document.createElement('option');
+option.value=t;
+option.textContent=t;
+transition.append(option);
+});
+transition.value=scene.transition;
+transition.onchange=()=>scene.transition=transition.value;
+
+const actions=document.createElement('div');
+actions.className='row';
+const preview=document.createElement('button');
+preview.textContent='Preview scene';
+preview.onclick=()=>previewScene(i);
+const up=document.createElement('button');
+up.textContent='↑';
+up.onclick=()=>moveScene(i,-1);
+const down=document.createElement('button');
+down.textContent='↓';
+down.onclick=()=>moveScene(i,1);
+const remove=document.createElement('button');
+remove.textContent='Remove';
+remove.onclick=()=>{scenes.splice(i,1);selectedScene=-1;renderTimeline()};
+actions.append(preview,up,down,remove);
+
+box.append(document.createElement('br'),caption,document.createElement('br'),time,document.createElement('br'),transition,actions);
+$('timeline').append(box);
+});
+updateDuration();
+}
+
+function updateDuration(){
+const total=scenes.reduce((sum,s)=>sum+s.duration,0);
+$('duration').textContent=total+' seconds · '+scenes.length+' scenes';
+}
+
+function moveScene(i,d){
+const j=i+d;
+if(j<0||j>=scenes.length)return;
+[scenes[i],scenes[j]]=[scenes[j],scenes[i]];
+renderTimeline();
+}
+
+function previewScene(i){
+selectedScene=i;
+const scene=scenes[i];
+const player=$('player');
+const preview=$('preview');
+const info=$('previewInfo');
+player.pause();
+player.style.display='none';
+preview.style.display='flex';
+preview.innerHTML='';
+preview.style.background=scene.background||'#080808';
+
+if(scene.mediaIndex>=0){
+const item=media[scene.mediaIndex];
+if(!item){info.textContent='Media reference unavailable.';return}
+if(item.type==='image'){
+const img=document.createElement('img');
+img.src=item.url;
+preview.append(img);
+}else{
+player.src=item.url;
+player.style.display='block';
+preview.style.display='none';
+}
+info.textContent='Scene '+(i+1)+' · '+scene.duration+' seconds · '+scene.transition;
+}else{
+const title=document.createElement('h2');
+title.className='gold';
+title.textContent=scene.title||'BOX MEDIA NETWORK';
+preview.append(title);
+info.textContent='Title scene · '+scene.duration+' seconds';
+}
+}
+
+function updateTitle(){
+if(selectedScene<0){
+alert('Preview a timeline scene first.');
+return;
+}
+scenes[selectedScene].title=$('sceneTitle').value;
+scenes[selectedScene].background=$('bg').value;
+scenes[selectedScene].transition=$('transition').value;
+renderTimeline();
+previewScene(selectedScene);
+}
+
+function downloadProject(){
+const project={
+title:$('projectTitle').value,
+sport:$('sport').value,
+format:$('format').value,
+presenter:$('presenter').value,
+media:media.filter(m=>!m.local).map(m=>({name:m.name,url:m.url,type:m.type})),
+scenes:scenes.map(s=>({...s,mediaIndex:s.mediaIndex>=0&&!media[s.mediaIndex].local?s.mediaIndex:-1}))
+};
+const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'});
+downloadBlob(blob,'bmn-editing-project.json');
+}
+
+function downloadList(){
+const text=scenes.map((s,i)=>
+'Scene '+(i+1)+'\nTitle: '+s.title+'\nDuration: '+s.duration+' seconds\nTransition: '+s.transition+'\n'
+).join('\n');
+downloadBlob(new Blob([text],{type:'text/plain'}),'bmn-scene-list.txt');
+}
+
+function downloadBlob(blob,name){
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download=name;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+</script>
+</body>
+</html>
