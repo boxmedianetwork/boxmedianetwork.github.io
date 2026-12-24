@@ -20,9 +20,10 @@ button,.upload,select{background:#d8ad54;color:#111;border:0;padding:12px 15px;b
 input{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
 .card{background:#181818;border:1px solid #393020;border-radius:12px;padding:12px;overflow:hidden}
-video{width:100%;border-radius:8px;background:#000}
+video,.preview{width:100%;border-radius:8px;background:#000}
+.preview{object-fit:contain;max-height:230px}
 .name{font-weight:bold;overflow-wrap:anywhere;margin:10px 0}
-.small{font-size:12px;color:#aaa}
+.small{font-size:12px;color:#aaa;line-height:1.6}
 .category{width:100%;margin-top:10px;background:#222;color:#d8ad54;border:1px solid #80652f}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
 .filters button{font-size:12px;padding:10px}
@@ -30,6 +31,12 @@ video{width:100%;border-radius:8px;background:#000}
 .empty{text-align:center;padding:25px;color:#aaa}
 footer{text-align:center;color:#888;padding:30px;font-size:12px}
 .count{color:#d8ad54;font-size:13px;margin:12px 0}
+.progress{height:9px;background:#333;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:#d8ad54;transition:width .2s}
+.status{font-size:13px;color:#d8ad54;margin-top:10px;line-height:1.5}
+.danger{background:#622626;color:white;margin-top:9px;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.notice{font-size:12px;color:#aaa;background:#202020;padding:12px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -42,30 +49,44 @@ footer{text-align:center;color:#888;padding:30px;font-size:12px}
 <main>
 <div class="gold">PRODUCTION DEPARTMENT</div>
 <h1>VIDEO <span class="gold">ASSET LIBRARY</span></h1>
-<p>Organise and preview the video clips created for BOX SCORE HIGHLIGHTS TV and BOX MEDIA NETWORK.</p>
+<p>Organise and preview the video clips and images created for BOX SCORE HIGHLIGHTS TV and BOX MEDIA NETWORK.</p>
 
 <section class="panel">
-<h2>Import your video clips</h2>
-<p>Select videos saved on your phone to add them to your working library.</p>
-<label class="upload" for="videoFiles">＋ Select videos</label>
-<input id="videoFiles" type="file" accept="video/*" multiple>
-<p class="small">Supported formats depend on your phone browser.</p>
+<h2>Import your media</h2>
+<p>Select videos or images saved on your phone. Your files will be uploaded to Cloudinary.</p>
+
+<label class="upload" for="mediaFiles">＋ Select videos and images</label>
+<input id="mediaFiles" type="file" accept="video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp" multiple>
+
+<div class="progress"><div id="progressBar"></div></div>
+<div id="status" class="status">Ready for uploads.</div>
+
+<p class="small">Supported formats: MP4, MOV, WEBM, JPG, JPEG, PNG and WEBP. Maximum file size set by this page: 100 MB per file.</p>
+
+<div class="notice">
+Uploads use the BOX MEDIA NETWORK unsigned Cloudinary preset. Upload records are saved in this browser. Cloudinary stores the actual media files.
+</div>
 </section>
 
 <h2>Our production departments</h2>
 <div class="filters" id="filters"></div>
 
-<div class="count" id="count">0 videos in this collection</div>
+<div class="count" id="count">0 assets</div>
 
-<h2>Your video collection</h2>
+<h2>Your media collection</h2>
 <div id="library" class="grid">
-<div class="empty">No videos selected yet.</div>
+<div class="empty">No media uploaded yet.</div>
 </div>
 </main>
 
 <footer>BOX MEDIA NETWORK · YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</footer>
 
 <script>
+const CLOUD_NAME='i6mjdxg4';
+const UPLOAD_PRESET='bmn_video_upload';
+const STORAGE_KEY='bmn_cloudinary_assets_v1';
+const MAX_FILE_SIZE=100*1024*1024;
+
 const categories=[
 "Football Videos",
 "Basketball Videos",
@@ -75,13 +96,31 @@ const categories=[
 "Intros, Transitions & Sound Effects"
 ];
 
-const picker=document.getElementById('videoFiles');
+const picker=document.getElementById('mediaFiles');
 const library=document.getElementById('library');
 const filters=document.getElementById('filters');
 const count=document.getElementById('count');
+const statusBox=document.getElementById('status');
+const progressBar=document.getElementById('progressBar');
 
 let assets=[];
 let activeCategory='All';
+let uploading=false;
+
+try{
+assets=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+if(!Array.isArray(assets))assets=[];
+}catch(e){
+assets=[];
+}
+
+function saveAssets(){
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(assets));
+}catch(e){
+statusBox.textContent='Browser storage is full. Your Cloudinary upload may have succeeded, but its library record could not be saved.';
+}
+}
 
 function renderFilters(){
 filters.innerHTML='';
@@ -100,14 +139,15 @@ filters.append(button);
 
 function renderLibrary(){
 library.innerHTML='';
+
 const visible=assets.filter(asset=>
 activeCategory==='All'||asset.category===activeCategory
 );
 
-count.textContent=visible.length+' videos shown · '+assets.length+' total videos';
+count.textContent=visible.length+' assets shown · '+assets.length+' total assets';
 
 if(!visible.length){
-library.innerHTML='<div class="empty">No videos in this category yet. Import a video and assign it here.</div>';
+library.innerHTML='<div class="empty">No media in this category yet.</div>';
 return;
 }
 
@@ -115,18 +155,27 @@ visible.forEach(asset=>{
 const card=document.createElement('div');
 card.className='card';
 
-const player=document.createElement('video');
-player.src=asset.url;
-player.controls=true;
-player.preload='metadata';
+let preview;
+
+if(asset.resourceType==='image'){
+preview=document.createElement('img');
+preview.src=asset.url;
+preview.className='preview';
+preview.alt=asset.name;
+}else{
+preview=document.createElement('video');
+preview.src=asset.url;
+preview.controls=true;
+preview.preload='metadata';
+}
 
 const name=document.createElement('div');
 name.className='name';
-name.textContent=asset.file.name;
+name.textContent=asset.name;
 
-const size=document.createElement('div');
-size.className='small';
-size.textContent=(asset.file.size/1048576).toFixed(1)+' MB';
+const details=document.createElement('div');
+details.className='small';
+details.textContent=(asset.size/1048576).toFixed(1)+' MB · '+asset.resourceType;
 
 const selector=document.createElement('select');
 selector.className='category';
@@ -142,31 +191,147 @@ selector.value=asset.category;
 
 selector.addEventListener('change',()=>{
 asset.category=selector.value;
+saveAssets();
 renderLibrary();
 });
 
-card.append(player,name,size,selector);
+const link=document.createElement('a');
+link.href=asset.url;
+link.target='_blank';
+link.rel='noopener noreferrer';
+link.textContent='Open original media';
+
+const remove=document.createElement('button');
+remove.className='danger';
+remove.textContent='Remove from library';
+remove.addEventListener('click',()=>{
+if(!confirm('Remove this item from this browser library? The Cloudinary file will not be deleted.'))return;
+assets=assets.filter(item=>item.id!==asset.id);
+saveAssets();
+renderLibrary();
+});
+
+card.append(preview,name,details,selector,document.createElement('br'),link,remove);
 library.append(card);
 });
 }
 
-picker.addEventListener('change',()=>{
-[...picker.files].forEach(file=>{
-if(!file.type.startsWith('video/'))return;
+function uploadFile(file){
+return new Promise((resolve,reject)=>{
 
-assets.push({
-file:file,
-url:URL.createObjectURL(file),
-category:categories[0]
-});
-});
+const isVideo=file.type.startsWith('video/');
+const isImage=file.type.startsWith('image/');
 
+if(!isVideo&&!isImage){
+reject(new Error(file.name+': Unsupported file type.'));
+return;
+}
+
+if(file.size>MAX_FILE_SIZE){
+reject(new Error(file.name+': File exceeds the 100 MB limit.'));
+return;
+}
+
+const resourceType=isImage?'image':'video';
+const endpoint='https://api.cloudinary.com/v1_1/'+CLOUD_NAME+'/'+resourceType+'/upload';
+
+const formData=new FormData();
+formData.append('file',file);
+formData.append('upload_preset',UPLOAD_PRESET);
+formData.append('folder','box-media-network');
+
+const xhr=new XMLHttpRequest();
+
+xhr.open('POST',endpoint);
+
+xhr.upload.onprogress=event=>{
+if(event.lengthComputable){
+const percent=Math.round(event.loaded/event.total*100);
+progressBar.style.width=percent+'%';
+statusBox.textContent='Uploading '+file.name+': '+percent+'%';
+}
+};
+
+xhr.onload=()=>{
+let result;
+
+try{
+result=JSON.parse(xhr.responseText);
+}catch(e){
+reject(new Error('Cloudinary returned an unreadable response.'));
+return;
+}
+
+if(xhr.status>=200&&xhr.status<300&&result.secure_url){
+
+const asset={
+id:result.asset_id||result.public_id,
+name:file.name,
+url:result.secure_url,
+publicId:result.public_id,
+resourceType:resourceType,
+size:file.size,
+category:isImage?categories[2]:categories[0],
+uploadedAt:new Date().toISOString()
+};
+
+resolve(asset);
+
+}else{
+reject(new Error(result.error?.message||'Cloudinary upload failed.'));
+}
+};
+
+xhr.onerror=()=>{
+reject(new Error('Network error. Check your internet connection.'));
+};
+
+xhr.onabort=()=>{
+reject(new Error('Upload cancelled.'));
+};
+
+xhr.send(formData);
+});
+}
+
+picker.addEventListener('change',async()=>{
+
+if(uploading)return;
+
+const files=[...picker.files];
 picker.value='';
-renderLibrary();
-});
 
-window.addEventListener('beforeunload',()=>{
-assets.forEach(asset=>URL.revokeObjectURL(asset.url));
+if(!files.length)return;
+
+uploading=true;
+picker.disabled=true;
+
+let completed=0;
+let failed=0;
+
+for(const file of files){
+
+progressBar.style.width='0%';
+statusBox.textContent='Preparing '+file.name+'...';
+
+try{
+const asset=await uploadFile(file);
+assets.unshift(asset);
+saveAssets();
+completed++;
+renderLibrary();
+
+}catch(error){
+failed++;
+statusBox.textContent=error.message;
+}
+}
+
+progressBar.style.width='100%';
+statusBox.textContent='Upload finished. Successful: '+completed+' · Failed: '+failed+'.';
+
+uploading=false;
+picker.disabled=false;
 });
 
 renderFilters();
