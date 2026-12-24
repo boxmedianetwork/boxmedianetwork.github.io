@@ -4,62 +4,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BOX MEDIA NETWORK | Video Editing Studio</title>
+<title>BOX MEDIA NETWORK | Professional Video Editor</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:20px;border-bottom:1px solid #d8ad54;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:17px;border-bottom:1px solid #d8ad54;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .gold{color:#d8ad54}
 a{color:#d8ad54;text-decoration:none}
-main{max-width:1100px;margin:auto;padding:20px}
-h1{font-size:29px}
-.panel{background:#151515;border:1px solid #493b22;border-radius:12px;padding:17px;margin:18px 0}
-button,select,input{padding:11px;border-radius:7px;border:1px solid #80652f}
-button{background:#d8ad54;color:#111;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
+main{max-width:1200px;margin:auto;padding:15px}
+.panel{background:#151515;border:1px solid #493b22;border-radius:12px;padding:15px;margin:16px 0}
+h1{font-size:27px}
+h2{font-size:19px}
+label{display:block;color:#d8ad54;margin:12px 0 6px}
+input,select,button{padding:10px;border-radius:7px;border:1px solid #80652f}
 input,select{background:#222;color:white;max-width:100%}
 input[type=text],input[type=number]{width:100%}
-input[type=file]{display:block;width:100%;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:#202020;padding:12px;border-radius:9px;border:1px solid #493b22;overflow-wrap:anywhere}
-video{width:100%;background:black;border-radius:8px;max-height:360px}
-.preview{width:100%;aspect-ratio:16/9;background:#111;border:1px solid #d8ad54;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;overflow:hidden}
-.preview img{max-width:100%;max-height:100%;object-fit:contain}
-.scene{border:1px solid #594625;padding:12px;border-radius:9px;margin:10px 0;background:#202020}
+button{background:#d8ad54;color:#111;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:#292929;color:#eee;border-color:#80652f}
+button.danger{background:#642b24;color:white;border-color:#a34c40}
 .small{font-size:12px;color:#aaa;line-height:1.6}
-.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.row button{flex:1}
-label{display:block;margin:10px 0 5px;color:#d8ad54}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.card{background:#202020;border:1px solid #493b22;padding:11px;border-radius:9px;overflow-wrap:anywhere}
+.card video,.card img{width:100%;max-height:150px;object-fit:contain;background:#000}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.preview{background:#000;border:1px solid #d8ad54;border-radius:9px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;overflow:hidden}
+.preview video,.preview img{width:100%;height:100%;object-fit:contain}
+.preview h2{color:#d8ad54}
+.timeline-wrap{overflow-x:auto;background:#101010;border:1px solid #40351f;border-radius:8px;padding:10px}
+.ruler,.track{display:flex;min-width:700px;position:relative}
+.ruler{height:30px;border-bottom:1px solid #65502b;margin-left:115px}
+.ruler span{flex:1;font-size:11px;color:#aaa;border-left:1px solid #393939;padding-left:4px}
+.track{min-height:75px;border-bottom:1px solid #393939;align-items:stretch}
+.track-label{width:115px;min-width:115px;padding:12px 5px;color:#d8ad54;font-size:12px;border-right:1px solid #594625}
+.track-content{display:flex;align-items:center;gap:5px;padding:6px;min-width:0;flex:1;overflow:visible}
+.clip{min-width:75px;max-width:350px;height:52px;background:#55401d;border:1px solid #d8ad54;border-radius:6px;padding:5px;font-size:11px;overflow:hidden;cursor:grab;flex-shrink:0}
+.clip.selected{outline:2px solid white;background:#80602b}
+.clip.audio{background:#244a43;border-color:#6cb9a8}
+.clip.presenter{background:#263d5d;border-color:#78a9e6}
+.clip.graphics{background:#56314f;border-color:#d48bc7}
+.clip small{display:block;color:#eee;margin-top:4px}
+.track-empty{color:#666;font-size:12px;padding:15px}
+.scene-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.scene-controls label{font-size:12px}
+.notice{background:#282115;border-left:3px solid #d8ad54;padding:10px;font-size:12px;color:#ddd;line-height:1.6}
 footer{text-align:center;color:#888;padding:25px}
+@media(max-width:600px){main{padding:9px}.panel{padding:11px}h1{font-size:23px}.track-label{width:95px;min-width:95px}.ruler{margin-left:95px}}
 </style>
 </head>
 <body>
 
 <header>
-<div><b>BOX <span class="gold">MEDIA</span> NETWORK</b><div class="small">VIDEO PRODUCTION DEPARTMENT</div></div>
+<div><b>BOX <span class="gold">MEDIA</span> NETWORK</b>
+<div class="small">PROFESSIONAL VIDEO PRODUCTION DEPARTMENT</div></div>
 <a href="index.html">Back to homepage</a>
 </header>
 
 <main>
-<div class="gold">PREMIUM PRODUCTION WORKSPACE</div>
-<h1>VIDEO <span class="gold">EDITING STUDIO</span></h1>
-<p class="small">Arrange your sports clips, presenters and graphics into a production sequence.</p>
+<p class="gold">PREMIUM BLACK & GOLD PRODUCTION WORKSPACE</p>
+<h1>BMN MULTI-TRACK <span class="gold">VIDEO EDITOR</span></h1>
+<p class="small">Build your football and basketball programmes using separate video, presenter, graphics and audio tracks.</p>
 
 <section class="panel">
 <h2>01. Project settings</h2>
 <label>Programme title</label>
 <input id="projectTitle" type="text" value="BOX SCORE HIGHLIGHTS TV">
+<div class="row">
+<div>
 <label>Sport</label>
 <select id="sport">
 <option>Football</option>
 <option>Basketball</option>
 <option>Football & Basketball</option>
 </select>
+</div>
+<div>
 <label>Video format</label>
 <select id="format">
 <option value="16/9">16:9 Landscape</option>
 <option value="9/16">9:16 Portrait</option>
 </select>
+</div>
+</div>
 <label>Presenter</label>
 <select id="presenter">
 <option>Daniel Okoro</option>
@@ -70,85 +96,153 @@ footer{text-align:center;color:#888;padding:25px}
 </section>
 
 <section class="panel">
-<h2>02. Import media</h2>
-<p class="small">Select videos and images saved on your phone, or add Cloudinary media URLs.</p>
-<input id="mediaFiles" type="file" accept="video/*,image/*" multiple>
-<label>Or paste a Cloudinary video/image URL</label>
+<h2>02. Media library</h2>
+<p class="small">Load previously uploaded assets or import files from your phone.</p>
+<label>BMN library department</label>
+<select id="libraryCategory">
+<option value="All">All Media</option>
+<option>Football Videos</option>
+<option>Basketball Videos</option>
+<option>Studio Backgrounds</option>
+<option>Daniel Okoro Presenter Videos</option>
+<option>Amara Williams Presenter Videos</option>
+<option>Intros, Transitions & Sound Effects</option>
+</select>
+<button onclick="loadLibrary()">Load BMN Library</button>
+<p id="libraryStatus" class="small">Library assets are stored in this browser on this device.</p>
+
+<label>Import videos, images or audio from phone</label>
+<input id="mediaFiles" type="file" accept="video/*,image/*,audio/*" multiple>
+
+<label>Or paste a Cloudinary media URL</label>
 <input id="mediaUrl" type="text" placeholder="https://res.cloudinary.com/...">
 <button onclick="addUrl()">Add URL</button>
+
 <div id="media" class="grid"></div>
 </section>
 
 <section class="panel">
-<h2>03. Production preview</h2>
-<div class="preview" id="preview">BOX MEDIA NETWORK<br><span class="gold">YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</span></div>
-<p class="small" id="previewInfo">Select a scene to preview.</p>
-<video id="player" controls playsinline style="display:none"></video>
-</section>
-
-<section class="panel">
-<h2>04. Scene timeline</h2>
-<p class="small">Add media to your production, arrange scenes and set their intended duration.</p>
-<div class="row">
-<button onclick="addScene()">＋ Add selected media to timeline</button>
-<button onclick="addTitle()">＋ Add title scene</button>
+<h2>03. Video preview monitor</h2>
+<div class="preview" id="preview">
+<div><h2>BOX MEDIA NETWORK</h2>
+<p class="gold">YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</p></div>
 </div>
-<div id="timeline"></div>
-<p class="gold" id="duration">0 seconds · 0 scenes</p>
+<p id="previewInfo" class="small">Select a timeline clip to preview it.</p>
 </section>
 
 <section class="panel">
-<h2>05. Production tools</h2>
-<label>Scene transition</label>
-<select id="transition">
-<option>Cut</option>
-<option>Fade</option>
-<option>Dissolve</option>
-<option>Slide</option>
+<h2>04. Multi-track editing timeline</h2>
+<div class="notice">Each track holds a separate layer of your production. Clips are arranged in sequence within their track. Drag clips to rearrange them, or use the editing controls below.</div>
+
+<label>Choose destination track</label>
+<select id="targetTrack">
+<option value="video">VIDEO TRACK 1 — Match footage</option>
+<option value="presenter">VIDEO TRACK 2 — Presenters</option>
+<option value="graphics">GRAPHICS TRACK — Titles and logos</option>
+<option value="audio">AUDIO TRACK — Music and sound</option>
 </select>
-<label>Scene title</label>
-<input id="sceneTitle" type="text" placeholder="Enter title or caption">
-<label>Background colour</label>
-<select id="bg">
-<option value="#080808">Black</option>
-<option value="#171717">Dark grey</option>
-<option value="#382a13">Gold brown</option>
-</select>
-<button onclick="updateTitle()">Apply title to selected scene</button>
+
+<div class="row">
+<button onclick="addSelectedToTrack()">＋ Add selected media</button>
+<button onclick="addTitleClip()">＋ Add title graphic</button>
+</div>
+
+<div class="timeline-wrap">
+<div class="ruler" id="ruler">
+<span>0 sec</span><span>10 sec</span><span>20 sec</span><span>30 sec</span><span>40 sec</span><span>50 sec</span>
+</div>
+<div id="tracks"></div>
+</div>
+<p class="gold" id="duration">0 seconds · 0 clips</p>
 </section>
 
 <section class="panel">
-<h2>06. Production document</h2>
-<p class="small">Save your editing plan as a project file. This does not render a finished video.</p>
-<button onclick="downloadProject()">Download editing project</button>
-<button onclick="downloadList()">Download scene list</button>
+<h2>05. Selected clip editing controls</h2>
+<p id="selectedInfo" class="small">Select a clip in the timeline to edit it.</p>
+
+<div class="scene-controls">
+<div><label>Trim start (seconds)</label><input id="trimStart" type="number" min="0" step="0.1" value="0"></div>
+<div><label>Trim end (seconds)</label><input id="trimEnd" type="number" min="0.1" step="0.1" value="10"></div>
+<div><label>Transition</label>
+<select id="clipTransition">
+<option>Cut</option><option>Fade</option><option>Dissolve</option><option>Slide</option>
+</select></div>
+<div><label>Clip caption</label><input id="clipTitle" type="text" placeholder="Enter caption"></div>
+</div>
+
+<div class="row">
+<button onclick="applyClipEdits()">Apply clip edits</button>
+<button onclick="splitClip()">Split selected clip</button>
+<button class="secondary" onclick="moveClip(-1)">← Move left</button>
+<button class="secondary" onclick="moveClip(1)">Move right →</button>
+<button class="danger" onclick="removeClip()">Remove clip</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>06. Project saving and export</h2>
+<p class="small">Download your project structure and editing instructions.</p>
+<button onclick="downloadProject()">Download editing project (JSON)</button>
+<button onclick="downloadList()">Download production timeline (TXT)</button>
+<div class="notice" style="margin-top:12px">
+This version provides a working multi-track planning and preview interface. It does not yet combine all tracks, render transitions or export a finished MP4. That requires a separate video-rendering engine.
+</div>
 </section>
 
 </main>
 <footer>BOX MEDIA NETWORK · YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</footer>
 
 <script>
-let media=[];
-let scenes=[];
-let selectedMedia=-1;
-let selectedScene=-1;
-
 const $=id=>document.getElementById(id);
+const LIBRARY_KEY='bmn_cloudinary_assets_v1';
 
-function addMedia(file,url){
-const item={
-name:file?.name||'Cloudinary media',
-url:url||URL.createObjectURL(file),
-type:file?.type||'video',
-local:!!file
+let media=[];
+let tracks={
+video:[],
+presenter:[],
+graphics:[],
+audio:[]
 };
+let selectedMedia=-1;
+let selectedClip=null;
+let clipCounter=0;
+let dragClip=null;
+
+const trackNames={
+video:'VIDEO 1 — MATCH FOOTAGE',
+presenter:'VIDEO 2 — PRESENTERS',
+graphics:'GRAPHICS — TITLES & LOGOS',
+audio:'AUDIO — MUSIC & EFFECTS'
+};
+
+function mediaType(file,url){
+const type=file?.type||'';
+if(type.startsWith('image/'))return 'image';
+if(type.startsWith('audio/'))return 'audio';
+if(type.startsWith('video/'))return 'video';
+if(/\.(jpg|jpeg|png|webp)(\?|$)/i.test(url||''))return 'image';
+if(/\.(mp3|wav|m4a|aac|ogg)(\?|$)/i.test(url||''))return 'audio';
+return 'video';
+}
+
+function addMedia(file,url,details={}){
+const item={
+id:'media-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),
+name:details.name||file?.name||'Cloudinary media',
+url:url||URL.createObjectURL(file),
+type:details.type||mediaType(file,url),
+local:!!file,
+category:details.category||'Phone upload',
+duration:0
+};
+if(media.some(m=>m.url===item.url))return;
 media.push(item);
 renderMedia();
 }
 
 $('mediaFiles').addEventListener('change',e=>{
 [...e.target.files].forEach(file=>{
-if(file.type.startsWith('video/')||file.type.startsWith('image/')){
+if(file.type.startsWith('video/')||file.type.startsWith('image/')||file.type.startsWith('audio/')){
 addMedia(file);
 }
 });
@@ -161,212 +255,366 @@ if(!/^https:\/\//i.test(url)){
 alert('Enter a valid HTTPS media URL.');
 return;
 }
-const type=/\.(jpg|jpeg|png|webp)(\?|$)/i.test(url)?'image':'video';
 addMedia(null,url);
-media[media.length-1].type=type;
 $('mediaUrl').value='';
-renderMedia();
+}
+
+function loadLibrary(){
+const status=$('libraryStatus');
+try{
+const saved=JSON.parse(localStorage.getItem(LIBRARY_KEY)||'[]');
+if(!Array.isArray(saved)||!saved.length){
+status.textContent='No library records found. Open the Video Asset Library on this same browser and device.';
+return;
+}
+const category=$('libraryCategory').value;
+const filtered=category==='All'?saved:saved.filter(a=>a.category===category);
+let added=0;
+filtered.forEach(asset=>{
+const url=asset.url||asset.secure_url;
+if(!url)return;
+const before=media.length;
+const type=asset.resourceType==='image'||asset.resource_type==='image'?'image':
+asset.resourceType==='video'||asset.resource_type==='video'?'video':
+mediaType(null,url);
+addMedia(null,url,{
+name:asset.name||asset.title||asset.original_filename||'BMN Library Media',
+type,
+category:asset.category||'BMN Library',
+});
+if(media.length>before)added++;
+});
+status.textContent=added+' new asset(s) loaded. '+(filtered.length-added)+' already loaded or unavailable.';
+}catch(e){
+status.textContent='Could not read the library records. Please refresh and try again.';
+}
 }
 
 function renderMedia(){
-$('media').innerHTML='';
+const area=$('media');
+area.innerHTML='';
 media.forEach((item,i)=>{
 const card=document.createElement('div');
 card.className='card';
-const title=document.createElement('p');
-title.textContent=item.name;
-const button=document.createElement('button');
-button.textContent=selectedMedia===i?'Selected':'Select media';
-button.onclick=()=>{selectedMedia=i;renderMedia()};
-card.append(title,document.createElement('div'));
+const name=document.createElement('b');
+name.textContent=item.name;
+const category=document.createElement('p');
+category.className='small';
+category.textContent=item.category+' · '+item.type;
+card.append(name,category);
+
 if(item.type==='image'){
 const img=document.createElement('img');
 img.src=item.url;
-img.style.width='100%';
 card.append(img);
+}else if(item.type==='audio'){
+const audio=document.createElement('audio');
+audio.src=item.url;
+audio.controls=true;
+audio.style.width='100%';
+card.append(audio);
 }else{
 const video=document.createElement('video');
 video.src=item.url;
+video.preload='metadata';
 video.controls=true;
+video.onloadedmetadata=()=>item.duration=video.duration||0;
 card.append(video);
 }
-card.append(button);
-$('media').append(card);
+
+const btn=document.createElement('button');
+btn.textContent=selectedMedia===i?'Selected':'Select media';
+btn.onclick=()=>{selectedMedia=i;renderMedia()};
+card.append(btn);
+area.append(card);
 });
 }
 
-function addScene(){
+function addSelectedToTrack(){
 if(selectedMedia<0){
-alert('Select a media file first.');
+alert('First select a media item from your library.');
 return;
 }
-scenes.push({
+const track=$('targetTrack').value;
+const item=media[selectedMedia];
+const clip={
+id:++clipCounter,
 mediaIndex:selectedMedia,
-title:'',
-duration:10,
+name:item.name,
+type:item.type,
+start:0,
+end:item.duration||10,
 transition:'Cut',
-background:'#080808'
-});
-selectedScene=scenes.length-1;
+title:'',
+isTitle:false
+};
+tracks[track].push(clip);
+selectedClip={track,id:clip.id};
 renderTimeline();
 }
 
-function addTitle(){
-scenes.push({
+function addTitleClip(){
+const clip={
+id:++clipCounter,
 mediaIndex:-1,
-title:'BOX SCORE HIGHLIGHTS TV',
-duration:5,
+name:'BMN Title Graphic',
+type:'image',
+start:0,
+end:5,
 transition:'Fade',
-background:'#080808'
-});
-selectedScene=scenes.length-1;
+title:'BOX SCORE HIGHLIGHTS TV',
+isTitle:true
+};
+tracks.graphics.push(clip);
+selectedClip={track:'graphics',id:clip.id};
 renderTimeline();
+}
+
+function getClip(track,id){
+return tracks[track].find(c=>c.id===id);
+}
+
+function getDuration(clip){
+return Math.max(0.1,(Number(clip.end)||10)-(Number(clip.start)||0));
 }
 
 function renderTimeline(){
-$('timeline').innerHTML='';
-scenes.forEach((scene,i)=>{
-const box=document.createElement('div');
-box.className='scene';
-const heading=document.createElement('b');
-heading.textContent='Scene '+(i+1)+(scene.mediaIndex>=0?' — '+media[scene.mediaIndex].name:' — Title scene');
-box.append(heading);
+const area=$('tracks');
+area.innerHTML='';
+let count=0;
+let longest=0;
 
-const time=document.createElement('input');
-time.type='number';
-time.min=1;
-time.max=600;
-time.value=scene.duration;
-time.style.width='100%';
-time.addEventListener('change',()=>{
-scene.duration=Math.max(1,Math.min(600,Number(time.value)||10));
-updateDuration();
+Object.keys(tracks).forEach(track=>{
+const row=document.createElement('div');
+row.className='track';
+
+const label=document.createElement('div');
+label.className='track-label';
+label.textContent=trackNames[track];
+row.append(label);
+
+const content=document.createElement('div');
+content.className='track-content';
+content.dataset.track=track;
+
+tracks[track].forEach((clip,index)=>{
+count++;
+const block=document.createElement('div');
+block.className='clip '+(track==='audio'?'audio':track==='presenter'?'presenter':track==='graphics'?'graphics':'');
+if(selectedClip&&selectedClip.track===track&&selectedClip.id===clip.id)block.classList.add('selected');
+const seconds=getDuration(clip);
+block.style.width=Math.max(85,seconds*9)+'px';
+block.draggable=true;
+block.textContent=clip.title||clip.name;
+const detail=document.createElement('small');
+detail.textContent=seconds.toFixed(1)+' sec · '+clip.transition;
+block.append(detail);
+
+block.onclick=()=>{
+selectedClip={track,id:clip.id};
+loadClipControls();
+renderTimeline();
+};
+
+block.addEventListener('dragstart',()=>{
+dragClip={track,id:clip.id};
+});
+block.addEventListener('dragover',e=>e.preventDefault());
+block.addEventListener('drop',e=>{
+e.preventDefault();
+if(!dragClip)return;
+const source=tracks[dragClip.track];
+const target=tracks[track];
+const sourceIndex=source.findIndex(c=>c.id===dragClip.id);
+const moved=source.splice(sourceIndex,1)[0];
+const targetIndex=target.findIndex(c=>c.id===clip.id);
+target.splice(targetIndex,0,moved);
+selectedClip={track,id:moved.id};
+dragClip=null;
+renderTimeline();
+loadClipControls();
 });
 
-const caption=document.createElement('input');
-caption.type='text';
-caption.placeholder='Scene title';
-caption.value=scene.title;
-caption.style.marginTop='8px';
-caption.addEventListener('input',()=>scene.title=caption.value);
-
-const transition=document.createElement('select');
-['Cut','Fade','Dissolve','Slide'].forEach(t=>{
-const option=document.createElement('option');
-option.value=t;
-option.textContent=t;
-transition.append(option);
+content.append(block);
 });
-transition.value=scene.transition;
-transition.onchange=()=>scene.transition=transition.value;
-
-const actions=document.createElement('div');
-actions.className='row';
-const preview=document.createElement('button');
-preview.textContent='Preview scene';
-preview.onclick=()=>previewScene(i);
-const up=document.createElement('button');
-up.textContent='↑';
-up.onclick=()=>moveScene(i,-1);
-const down=document.createElement('button');
-down.textContent='↓';
-down.onclick=()=>moveScene(i,1);
-const remove=document.createElement('button');
-remove.textContent='Remove';
-remove.onclick=()=>{scenes.splice(i,1);selectedScene=-1;renderTimeline()};
-actions.append(preview,up,down,remove);
-
-box.append(document.createElement('br'),caption,document.createElement('br'),time,document.createElement('br'),transition,actions);
-$('timeline').append(box);
+if(!tracks[track].length){
+const empty=document.createElement('span');
+empty.className='track-empty';
+empty.textContent='Drop or add clips to this track';
+content.append(empty);
+}
+row.append(content);
+area.append(row);
+const duration=tracks[track].reduce((sum,c)=>sum+getDuration(c),0);
+longest=Math.max(longest,duration);
 });
-updateDuration();
+$('duration').textContent=longest.toFixed(1)+' seconds · '+count+' clips across 4 tracks';
 }
 
-function updateDuration(){
-const total=scenes.reduce((sum,s)=>sum+s.duration,0);
-$('duration').textContent=total+' seconds · '+scenes.length+' scenes';
+function loadClipControls(){
+if(!selectedClip)return;
+const clip=getClip(selectedClip.track,selectedClip.id);
+if(!clip)return;
+$('selectedInfo').textContent=trackNames[selectedClip.track]+' · '+clip.name;
+$('trimStart').value=clip.start;
+$('trimEnd').value=clip.end;
+$('clipTransition').value=clip.transition;
+$('clipTitle').value=clip.title||'';
+previewClip(clip);
 }
 
-function moveScene(i,d){
-const j=i+d;
-if(j<0||j>=scenes.length)return;
-[scenes[i],scenes[j]]=[scenes[j],scenes[i]];
+function applyClipEdits(){
+if(!selectedClip){alert('Select a timeline clip first.');return}
+const clip=getClip(selectedClip.track,selectedClip.id);
+const start=Math.max(0,Number($('trimStart').value)||0);
+const end=Number($('trimEnd').value)||0;
+if(end<=start){
+alert('Trim end must be greater than trim start.');
+return;
+}
+clip.start=start;
+clip.end=end;
+clip.transition=$('clipTransition').value;
+clip.title=$('clipTitle').value.trim();
+renderTimeline();
+loadClipControls();
+}
+
+function splitClip(){
+if(!selectedClip){alert('Select a clip to split first.');return}
+const list=tracks[selectedClip.track];
+const index=list.findIndex(c=>c.id===selectedClip.id);
+const clip=list[index];
+const midpoint=(clip.start+clip.end)/2;
+if(getDuration(clip)<1){
+alert('This clip is too short to split.');
+return;
+}
+const second={...clip,id:++clipCounter,start:midpoint};
+clip.end=midpoint;
+list.splice(index+1,0,second);
+selectedClip={track:selectedClip.track,id:second.id};
+renderTimeline();
+loadClipControls();
+}
+
+function moveClip(direction){
+if(!selectedClip)return;
+const list=tracks[selectedClip.track];
+const index=list.findIndex(c=>c.id===selectedClip.id);
+const next=index+direction;
+if(next<0||next>=list.length)return;
+[list[index],list[next]]=[list[next],list[index]];
 renderTimeline();
 }
 
-function previewScene(i){
-selectedScene=i;
-const scene=scenes[i];
-const player=$('player');
-const preview=$('preview');
-const info=$('previewInfo');
-player.pause();
-player.style.display='none';
-preview.style.display='flex';
-preview.innerHTML='';
-preview.style.background=scene.background||'#080808';
+function removeClip(){
+if(!selectedClip)return;
+const list=tracks[selectedClip.track];
+const index=list.findIndex(c=>c.id===selectedClip.id);
+if(index>=0)list.splice(index,1);
+selectedClip=null;
+$('selectedInfo').textContent='Select a timeline clip to edit it.';
+$('preview').innerHTML='<div><h2>BOX MEDIA NETWORK</h2><p class="gold">YOUR SPORTS. YOUR SCREENS. YOUR NETWORK.</p></div>';
+$('previewInfo').textContent='Select a timeline clip to preview it.';
+renderTimeline();
+}
 
-if(scene.mediaIndex>=0){
-const item=media[scene.mediaIndex];
-if(!item){info.textContent='Media reference unavailable.';return}
+function previewClip(clip){
+const preview=$('preview');
+preview.innerHTML='';
+const info=$('previewInfo');
+if(clip.isTitle){
+const heading=document.createElement('h2');
+heading.textContent=clip.title||'BOX SCORE HIGHLIGHTS TV';
+preview.append(heading);
+info.textContent='Title graphic preview · '+getDuration(clip)+' seconds';
+return;
+}
+const item=media[clip.mediaIndex];
+if(!item){
+info.textContent='Media reference unavailable.';
+return;
+}
 if(item.type==='image'){
 const img=document.createElement('img');
 img.src=item.url;
 preview.append(img);
+}else if(item.type==='audio'){
+const audio=document.createElement('audio');
+audio.src=item.url;
+audio.controls=true;
+preview.append(audio);
 }else{
-player.src=item.url;
-player.style.display='block';
-preview.style.display='none';
+const video=document.createElement('video');
+video.src=item.url;
+video.controls=true;
+video.playsInline=true;
+preview.append(video);
 }
-info.textContent='Scene '+(i+1)+' · '+scene.duration+' seconds · '+scene.transition;
-}else{
-const title=document.createElement('h2');
-title.className='gold';
-title.textContent=scene.title||'BOX MEDIA NETWORK';
-preview.append(title);
-info.textContent='Title scene · '+scene.duration+' seconds';
-}
-}
-
-function updateTitle(){
-if(selectedScene<0){
-alert('Preview a timeline scene first.');
-return;
-}
-scenes[selectedScene].title=$('sceneTitle').value;
-scenes[selectedScene].background=$('bg').value;
-scenes[selectedScene].transition=$('transition').value;
-renderTimeline();
-previewScene(selectedScene);
+info.textContent=clip.name+' · '+getDuration(clip).toFixed(1)+' seconds · '+selectedClip.track+' track';
 }
 
 function downloadProject(){
+const savedMedia=[];
+const indexMap={};
+media.forEach((item,index)=>{
+if(!item.local){
+indexMap[index]=savedMedia.length;
+savedMedia.push({
+name:item.name,url:item.url,type:item.type,category:item.category
+});
+}
+});
+const outputTracks={};
+Object.keys(tracks).forEach(track=>{
+outputTracks[track]=tracks[track].map(clip=>({
+id:clip.id,
+mediaIndex:clip.mediaIndex>=0&&indexMap[clip.mediaIndex]!==undefined?indexMap[clip.mediaIndex]:-1,
+name:clip.name,
+title:clip.title,
+start:clip.start,
+end:clip.end,
+transition:clip.transition,
+isTitle:clip.isTitle,
+localMedia:clip.mediaIndex>=0&&media[clip.mediaIndex]?.local||false
+}));
+});
 const project={
-title:$('projectTitle').value,
+projectTitle:$('projectTitle').value,
 sport:$('sport').value,
 format:$('format').value,
 presenter:$('presenter').value,
-media:media.filter(m=>!m.local).map(m=>({name:m.name,url:m.url,type:m.type})),
-scenes:scenes.map(s=>({...s,mediaIndex:s.mediaIndex>=0&&!media[s.mediaIndex].local?s.mediaIndex:-1}))
+media:savedMedia,
+tracks:outputTracks,
+note:'Editing project file. This file is not a rendered MP4 video.'
 };
-const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'});
-downloadBlob(blob,'bmn-editing-project.json');
+downloadBlob(JSON.stringify(project,null,2),'bmn-multitrack-project.json','application/json');
 }
 
 function downloadList(){
-const text=scenes.map((s,i)=>
-'Scene '+(i+1)+'\nTitle: '+s.title+'\nDuration: '+s.duration+' seconds\nTransition: '+s.transition+'\n'
-).join('\n');
-downloadBlob(new Blob([text],{type:'text/plain'}),'bmn-scene-list.txt');
+let text='BOX MEDIA NETWORK — PRODUCTION TIMELINE\n';
+text+='Programme: '+$('projectTitle').value+'\n\n';
+Object.keys(tracks).forEach(track=>{
+text+=trackNames[track]+'\n';
+tracks[track].forEach((clip,i)=>{
+text+=(i+1)+'. '+(clip.title||clip.name)+
+' | Trim: '+clip.start+'–'+clip.end+
+' sec | Transition: '+clip.transition+'\n';
+});
+text+='\n';
+});
+downloadBlob(text,'bmn-production-timeline.txt','text/plain');
 }
 
-function downloadBlob(blob,name){
+function downloadBlob(content,name,type){
+const blob=new Blob([content],{type});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
 a.href=url;
 a.download=name;
 a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 </script>
 </body>
