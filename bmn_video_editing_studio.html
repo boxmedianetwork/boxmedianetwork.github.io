@@ -213,198 +213,116 @@ $('saveBtn').onclick=saveProject;
 $('loadBtn').onclick=()=>$('projectFile').click();
 $('projectFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());loadProjectData(d)}catch(err){alert('That project file could not be opened.')}e.target.value=''};
 function loadProjectData(d){if(!d||!Array.isArray(d.clips))throw Error('Invalid project');$('projectTitle').value=d.title||'BOX SCORE HIGHLIGHTS TV';$('sport').value=d.sport||'Football';$('format').value=d.format||'16:9';$('presenter').value=d.presenter||'Daniel Okoro';$('videoEffect').value=d.effectPreset||'none';$('effectStrength').value=d.effectStrength??65;updateEffect();let old=assets;assets=[];(d.assets||[]).forEach(a=>addAsset(a));clips=d.clips.map(c=>({...c}));selectedClip=null;currentTime=0;renderTimeline();renderAssets();loadEditor();drawFrame()}
-$('jsonBtn').onclick=()=>download(JSON.stringify(projectData(),null,2),'bmn-video-project.json','application/json');
-function download(data,name,mime){let blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-function ensureAudio(){if(!audioCtxRef.ctx){let AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio is not supported in this browser.');audioCtxRef.ctx=new AC();audioCtxRef.master=audioCtxRef.ctx.createMediaStreamDestination()}return audioCtxRef}
+$('jsonBtn').onclick=()=>download(JSON.stringify(projectData(),null,2),'bmn-video-project.json','application/json')
+ function download(data,name,mime){
+  const blob = data instanceof Blob
+    ? data
+    : new Blob([data], {type:mime});
 
-async function exportWebM(){/*
-  if(!window.MediaRecorder||!canvas.captureStream){
-    alert('This browser does not support browser video recording.');
-    return;
-  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
 
-  if(!clips.length){
-    alert('Add clips to the timeline first.');
-    return;
-  }
+  a.href = url;
+  a.download = name;
 
-  pause();
-  currentTime=0;
-  drawFrame();
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 
-  let stream=canvas.captureStream(30);
-  let audio=null;
-  let sources=[];
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
 
-  try{
-    audio=ensureAudio();
-    await audio.ctx.resume();
-
-    let audioTrack=audio.master.stream.getAudioTracks()[0];
-    if(audioTrack) stream.addTrack(audioTrack);
-  }catch(e){
-    audio=null;
-    $('exportStatus').textContent=
-      'Video export will continue without mixed audio: '+e.message;
-  }
-
-  if(audio){
-    clips.filter(c=>c.track==='audio').forEach(c=>{
-      let m=getMedia(c);
-
-      if(m&&m.tagName==='AUDIO'){
-        try{
-          let src=audio.ctx.createMediaElementSource(m);
-          let gain=audio.ctx.createGain();
-
-          gain.gain.value=Math.max(0,Math.min(2,c.volume??1));
-          src.connect(gain);
-          gain.connect(audio.master);
-
-          sources.push({src,gain});
-        }catch(e){}
-      }
-    });
-  }
-
-  let mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-    ?'video/webm;codecs=vp9'
-    :'video/webm';
-
-  exportChunks=[];
-
-  try{
-    exportRecorder=new MediaRecorder(stream,{mimeType:mime});
-
-    exportRecorder.ondataavailable=e=>{
-      if(e.data.size) exportChunks.push(e.data);
-    };
-
-    exportRecorder.onerror=e=>{
-      $('exportStatus').textContent='Recording error: '+(e.message||'Unknown error');
-    };
-
-    exportRecorder.onstop=()=>{
-      let blob=new Blob(exportChunks,{type:'video/webm'});
-
-      if(blob.size){
-        download(blob,'BOX-SCORE-HIGHLIGHTS-TV.webm','video/webm');
-        $('exportStatus').textContent=
-          'Export complete. Check your downloads and test the video.';
-      }else{
-        $('exportStatus').textContent='Export failed: no video data was recorded.';
-      }
-
-      stream.getTracks().forEach(t=>t.stop());
-      sources.forEach(s=>{
-        try{s.src.disconnect();s.gain.disconnect();}catch(e){}
-      });
-    };
-
-    exportRecorder.start(500);
-
-    $('exportStatus').textContent=
-      'Recording timeline in real time. Keep this page open until it finishes.';
-
-    currentTime=0;
-    playing=true;
-    lastFrame=0;
-    syncMedia(0);
-    raf=requestAnimationFrame(tick);
-
-    let wait=totalDuration()*1000+1000;
-
-    setTimeout(()=>{
-      pause();
 function exportWebM(){
-  const status=$('exportStatus');
-  const button=$('exportBtn');
+  const status = $('exportStatus');
+  const button = $('exportBtn');
 
   if(!window.MediaRecorder || !canvas.captureStream){
-    status.textContent='This browser does not support video export.';
+    status.textContent = 'Video export is not supported by this browser.';
     return;
   }
 
   if(!clips.length){
-    status.textContent='Add footage to the timeline first.';
+    status.textContent = 'Add a video clip to the timeline first.';
     return;
   }
 
-  button.disabled=true;
-  status.textContent='Preparing video export...';
+  button.disabled = true;
+  status.textContent = 'Preparing video export...';
 
   try{
     pause();
-    currentTime=0;
+    currentTime = 0;
     drawFrame();
 
-    const duration=totalDuration();
-    const stream=canvas.captureStream(30);
+    const duration = totalDuration();
+    const stream = canvas.captureStream(30);
 
-    const formats=[
+    const formats = [
       'video/webm;codecs=vp8',
       'video/webm;codecs=vp9',
       'video/webm'
     ];
 
-    const mime=formats.find(f=>MediaRecorder.isTypeSupported(f));
+    const mime = formats.find(f => MediaRecorder.isTypeSupported(f));
 
-    exportChunks=[];
+    exportChunks = [];
 
-    exportRecorder=mime
-      ?new MediaRecorder(stream,{mimeType:mime})
-      :new MediaRecorder(stream);
+    exportRecorder = mime
+      ? new MediaRecorder(stream,{mimeType:mime})
+      : new MediaRecorder(stream);
 
-    exportRecorder.ondataavailable=e=>{
+    exportRecorder.ondataavailable = e => {
       if(e.data.size) exportChunks.push(e.data);
     };
 
-    exportRecorder.onstop=()=>{
-      const blob=new Blob(exportChunks,{type:'video/webm'});
-      stream.getTracks().forEach(t=>t.stop());
+    exportRecorder.onstop = () => {
+      const blob = new Blob(exportChunks,{type:'video/webm'});
+
+      stream.getTracks().forEach(t => t.stop());
 
       if(blob.size){
         download(blob,'BOX-SCORE-HIGHLIGHTS-TV.webm','video/webm');
-        status.textContent='Export complete. Check your Downloads folder.';
+        status.textContent = 'Export complete. Check your Downloads folder.';
       }else{
-        status.textContent='Export failed: no video data recorded.';
+        status.textContent = 'Export failed: no video data was recorded.';
       }
 
-      button.disabled=false;
-      exportRecorder=null;
+      button.disabled = false;
+      exportRecorder = null;
     };
 
-    exportRecorder.onerror=()=>{
-      status.textContent='Recording error. Please try again.';
-      button.disabled=false;
+    exportRecorder.onerror = () => {
+      status.textContent = 'Recording error. Please try again.';
+      stream.getTracks().forEach(t => t.stop());
+      button.disabled = false;
     };
 
     exportRecorder.start(250);
 
-    let startTime=null;
+    let startTime = null;
 
     function recordFrame(timestamp){
-      if(!exportRecorder || exportRecorder.state!=='recording') return;
+      if(!exportRecorder || exportRecorder.state !== 'recording') return;
 
-      if(startTime===null) startTime=timestamp;
+      if(startTime === null) startTime = timestamp;
 
-      currentTime=Math.min((timestamp-startTime)/1000,duration);
+      currentTime = Math.min((timestamp-startTime)/1000,duration);
 
       syncMedia(currentTime);
       drawFrame();
       updatePlayhead();
 
-      const percent=Math.round(currentTime/duration*100);
-      status.textContent='Recording video: '+percent+'% complete.';
+      const percent = Math.round(currentTime/duration*100);
+      status.textContent = 'Recording video: '+percent+'% complete.';
 
-      if(currentTime>=duration){
+      if(currentTime >= duration){
         pause();
-        currentTime=duration;
+        currentTime = duration;
         drawFrame();
         updatePlayhead();
 
         setTimeout(()=>{
-          if(exportRecorder && exportRecorder.state==='recording'){
+          if(exportRecorder && exportRecorder.state === 'recording'){
             exportRecorder.stop();
           }
         },500);
@@ -412,18 +330,18 @@ function exportWebM(){
         return;
       }
 
-      raf=requestAnimationFrame(recordFrame);
+      raf = requestAnimationFrame(recordFrame);
     }
 
-    raf=requestAnimationFrame(recordFrame);
+    raf = requestAnimationFrame(recordFrame);
 
   }catch(e){
-    status.textContent='Export failed: '+e.message;
-    button.disabled=false;
+    status.textContent = 'Export failed: '+e.message;
+    button.disabled = false;
   }
 }
-$('exportBtn').onclick=exportWebM;
-$('format').onchange=()=>{let f=$('format').value;canvas.width=f==='9:16'?720:f==='1:1'?900:1280;canvas.height=f==='9:16'?1280:f==='1:1'?900:720;$('stage').style.aspectRatio=f.replace(':','/');drawFrame()};
+
+$('exportBtn').onclick = exportWebM;lert('format').onchange=()=>{let f=$('format').value;canvas.width=f==='9:16'?720:f==='1:1'?900:1280;canvas.height=f==='9:16'?1280:f==='1:1'?900:720;$('stage').style.aspectRatio=f.replace(':','/');drawFrame()};
 $('projectTitle').onchange=drawFrame;
 function init(){loadLibrary();renderAssets();renderTimeline();drawFrame();try{let saved=localStorage.getItem(PROJECT_KEY);if(saved){let d=JSON.parse(saved);if(confirm('A saved BMN editing project was found. Load it?'))loadProjectData(d)}}catch(e){}}
 init();
