@@ -42,7 +42,39 @@ function updatePlayhead(){$('playhead').style.left=(112+currentTime*zoom)+'px';$
 function renderTimeline(){renderRuler();let root=$('tracks');root.innerHTML='';trackDefs.forEach(([key,label])=>{let row=document.createElement('div');row.className='track';let name=document.createElement('div');name.className='trackName';name.textContent=label;let lane=document.createElement('div');lane.className='trackLane';lane.dataset.track=key;clips.filter(c=>c.track===key).forEach(c=>{let el=document.createElement('div');el.className='clip '+key+(selectedClip===c.id?' active':'');el.style.left=c.start*zoom+'px';el.style.width=Math.max(28,c.duration*zoom-3)+'px';el.draggable=true;let b=document.createElement('b'),sm=document.createElement('small');b.textContent=c.name;sm.textContent=c.duration.toFixed(1)+'s';el.append(b,sm);el.onclick=()=>{selectedClip=c.id;renderTimeline();loadEditor()};el.ondragstart=e=>e.dataTransfer.setData('text/plain',c.id);lane.append(el)});lane.ondragover=e=>e.preventDefault();lane.ondrop=e=>{e.preventDefault();let c=clips.find(x=>x.id===e.dataTransfer.getData('text/plain'));if(c){let rect=lane.getBoundingClientRect();c.start=Math.max(0,(e.clientX-rect.left+lane.scrollLeft)/zoom);c.track=key;selectedClip=c.id;renderTimeline();loadEditor()}};row.append(name,lane);root.append(row)});updatePlayhead()}
 function loadEditor(){let c=clips.find(x=>x.id===selectedClip);$('noSelection').hidden=!!c;$('clipEditor').hidden=!c;if(!c)return;$('clipName').value=c.name;$('clipStart').value=c.start;$('clipIn').value=c.sourceIn;$('clipDuration').value=c.duration;$('clipVolume').value=c.volume??1;$('clipFont').value=c.fontSize||48}
 $('applyBtn').onclick=()=>{let c=clips.find(x=>x.id===selectedClip);if(!c)return;c.name=$('clipName').value;c.start=Math.max(0,+$('clipStart').value||0);c.sourceIn=Math.max(0,+$('clipIn').value||0);c.duration=Math.max(.1,+$('clipDuration').value||.1);c.volume=Math.max(0,Math.min(2,+$('clipVolume').value||0));c.fontSize=Math.max(12,Math.min(120,+$('clipFont').value||48));renderTimeline();loadEditor();drawFrame()};$('deleteBtn').onclick=()=>{clips=clips.filter(c=>c.id!==selectedClip);selectedClip=null;renderTimeline();loadEditor();drawFrame()};$('duplicateBtn').onclick=()=>{let c=clips.find(x=>x.id===selectedClip);if(!c)return;let copy={...c,id:uid(),start:c.start+c.duration};clips.push(copy);selectedClip=copy.id;renderTimeline();loadEditor()};$('splitBtn').onclick=()=>{let c=clips.find(x=>x.id===selectedClip);if(!c)return;let point=currentTime-c.start;if(point<=.1||point>=c.duration-.1){alert('Move the playhead inside the selected clip before splitting.');return}let second={...c,id:uid(),start:currentTime,sourceIn:c.sourceIn+point,duration:c.duration-point};c.duration=point;clips.push(second);selectedClip=second.id;renderTimeline();loadEditor()};$('zoomIn').onclick=()=>{zoom=Math.min(220,zoom+20);renderTimeline()};$('zoomOut').onclick=()=>{zoom=Math.max(25,zoom-20);renderTimeline()};$('clearBtn').onclick=()=>{if(confirm('Remove every clip from the timeline?')){stop();clips=[];selectedClip=null;renderTimeline();loadEditor();drawFrame()}};
-function getMedia(c){if(!c.assetId)return null;let a=assets.find(x=>x.id===c.assetId);if(!a)return null;if(!mediaEls.has(a.id)){let m;if(a.type==='video'){m=document.createElement('video');m.src=a.url;m.muted=true;m.playsInline=true;m.preload='auto'}else if(a.type==='audio'){m=document.createElement('audio');m.src=a.url;m.preload='auto'}else{m=new Image();m.src=a.url}mediaEls.set(a.id,m)}return mediaEls.get(a.id)}function activeAt(track,t){return clips.filter(c=>c.track===track&&t>=c.start&&t<c.start+c.duration)}
+function getMedia(c){
+  if(!c.assetId)return null;
+  let a=assets.find(x=>x.id===c.assetId);
+  if(!a)return null;
+
+  if(!mediaEls.has(a.id)){
+    let m;
+
+    if(a.type==='video'){
+      m=document.createElement('video');
+      m.crossOrigin='anonymous';
+      m.muted=true;
+      m.playsInline=true;
+      m.preload='auto';
+      m.src=a.url;
+    }
+    else if(a.type==='audio'){
+      m=document.createElement('audio');
+      m.crossOrigin='anonymous';
+      m.preload='auto';
+      m.src=a.url;
+    }
+    else{
+      m=new Image();
+      m.crossOrigin='anonymous';
+      m.src=a.url;
+    }
+
+    mediaEls.set(a.id,m);
+  }
+
+  return mediaEls.get(a.id);
+}
 function drawCover(m,x,y,w,h){if(!m)return;let mw=m.videoWidth||m.naturalWidth||0,mh=m.videoHeight||m.naturalHeight||0;if(!mw||!mh)return;let scale=Math.max(w/mw,h/mh),sw=w/scale,sh=h/scale;try{ctx.drawImage(m,(mw-sw)/2,(mh-sh)/2,sw,sh,x,y,w,h)}catch(e){}}
 function drawFrame(){let W=canvas.width,H=canvas.height;ctx.filter='none';ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);let base=activeAt('video',currentTime)[0],presenters=activeAt('presenter',currentTime),graphics=activeAt('graphics',currentTime);ctx.filter=effectFilter();if(base){let m=getMedia(base);if(m&&m.tagName==='VIDEO'){let target=base.sourceIn+currentTime-base.start;if(m.readyState>=2&&Math.abs(m.currentTime-target)>.25)try{m.currentTime=target}catch(e){}drawCover(m,0,0,W,H)}else if(m&&m.tagName==='IMG')drawCover(m,0,0,W,H)}else{ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#d8ad54';ctx.font='bold '+Math.round(W*.047)+'px Arial';ctx.fillText('BOX SCORE HIGHLIGHTS TV',W/2,H/2-18);ctx.fillStyle='#ddd';ctx.font=Math.round(W*.021)+'px Arial';ctx.fillText('Add footage to your timeline to begin preview',W/2,H/2+35)}presenters.forEach(c=>{let m=getMedia(c);if(m&&m.tagName==='VIDEO')drawCover(m,W*.68,H*.68,W*.29,H*.29)});ctx.filter='none';graphics.forEach(c=>{ctx.fillStyle='rgba(0,0,0,.48)';ctx.fillRect(0,H*.72,W,H*.28);ctx.textAlign='center';ctx.fillStyle='#f2c66d';ctx.font='bold '+(c.fontSize||52)+'px Arial';ctx.fillText(c.name.slice(0,65),W/2,H*.86)})}
 function syncMedia(t){clips.forEach(c=>{if(!['video','presenter','audio'].includes(c.track))return;let m=getMedia(c);if(!m)return;let active=t>=c.start&&t<c.start+c.duration;if(m.tagName==='VIDEO'){let target=c.sourceIn+t-c.start;if(active){if(m.readyState>=2&&Math.abs(m.currentTime-target)>.35)try{m.currentTime=target}catch(e){}if(playing&&m.paused)m.play().catch(()=>{});if(!playing&&!m.paused)m.pause()}else if(!m.paused)m.pause()}else if(m.tagName==='AUDIO'){if(active&&playing){let target=c.sourceIn+t-c.start;if(Math.abs(m.currentTime-target)>.4)try{m.currentTime=target}catch(e){}m.volume=Math.min(1,c.volume??1);if(m.paused)m.play().catch(()=>{})}else if(!m.paused)m.pause()}})}
